@@ -10,6 +10,7 @@ abstract final class AppSpacing {
 }
 
 abstract final class AppRadius {
+  static const double tile = 14;
   static const double field = 16;
   static const double card = 24;
   static const double hero = 28;
@@ -21,4 +22,5 @@ abstract final class AppSizes {
   static const double control = 52;
   static const double fieldIconCircle = 36;
   static const double heroHeight = 257;
+  static const double farmBannerHeight = 168;
 }

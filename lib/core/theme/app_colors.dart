@@ -22,5 +22,15 @@ abstract final class AppColors {
   /// Light green used for the Urdu welcome line on the hero photo.
   static const Color onHeroAccent = Color(0xFFA5F0A0);
 
+  /// Page 2 & Page 3 soft accents and badges.
+  static const Color softGreen = Color(0xFFE3F5E4);
+  static const Color softMint = Color(0xFFC8F3CA);
+  static const Color healthyBadge = Color(0xFF9AF09D);
+  static const Color softAmber = Color(0xFFFFEDC7);
+  static const Color amberIcon = Color(0xFFE08B1A);
+  static const Color cardBorder = Color(0xFFE8ECE8);
+  static const Color greetingStart = Color(0xFFE9F7EA);
+  static const Color greetingEnd = Color(0xFFF6FBF6);
+
   static const Color error = Color(0xFFBA1A1A);
 }

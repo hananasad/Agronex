@@ -259,6 +259,300 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your details look good, but sign-in is not connected to the server yet. It will work after the backend phase.'**
   String get authNotConnected;
+
+  /// No description provided for @farmSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm Setup'**
+  String get farmSetupTitle;
+
+  /// No description provided for @farmSetupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us about your farm'**
+  String get farmSetupSubtitle;
+
+  /// No description provided for @farmNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'FARM NAME'**
+  String get farmNameLabel;
+
+  /// No description provided for @farmNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Ahmed Farm'**
+  String get farmNameHint;
+
+  /// No description provided for @villageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'VILLAGE'**
+  String get villageLabel;
+
+  /// No description provided for @villageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Chak No. 12'**
+  String get villageHint;
+
+  /// No description provided for @districtLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'DISTRICT'**
+  String get districtLabel;
+
+  /// No description provided for @districtHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Taxila'**
+  String get districtHint;
+
+  /// No description provided for @farmAreaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'FARM AREA'**
+  String get farmAreaLabel;
+
+  /// No description provided for @farmAreaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 2'**
+  String get farmAreaHint;
+
+  /// No description provided for @areaUnitAcres.
+  ///
+  /// In en, this message translates to:
+  /// **'Acres'**
+  String get areaUnitAcres;
+
+  /// No description provided for @areaUnitKanals.
+  ///
+  /// In en, this message translates to:
+  /// **'Kanals'**
+  String get areaUnitKanals;
+
+  /// No description provided for @areaUnitHectares.
+  ///
+  /// In en, this message translates to:
+  /// **'Hectares'**
+  String get areaUnitHectares;
+
+  /// No description provided for @preferredLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred Language'**
+  String get preferredLanguage;
+
+  /// No description provided for @continueAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueAction;
+
+  /// No description provided for @gpsActive.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS Active'**
+  String get gpsActive;
+
+  /// No description provided for @offlineSecurityNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your farm profile is saved locally for this session (preview mode).'**
+  String get offlineSecurityNote;
+
+  /// No description provided for @errorFarmNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your farm name.'**
+  String get errorFarmNameRequired;
+
+  /// No description provided for @errorVillageRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your village.'**
+  String get errorVillageRequired;
+
+  /// No description provided for @errorDistrictRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your district.'**
+  String get errorDistrictRequired;
+
+  /// No description provided for @errorFarmAreaRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your farm area.'**
+  String get errorFarmAreaRequired;
+
+  /// No description provided for @errorFarmAreaInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid area greater than 0.'**
+  String get errorFarmAreaInvalid;
+
+  /// No description provided for @homeDashboardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Home Dashboard'**
+  String get homeDashboardTitle;
+
+  /// No description provided for @greetingPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Assalam-o-Alaikum'**
+  String get greetingPrefix;
+
+  /// No description provided for @samplePreviewBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview Data: Sample weather, soil & advice shown until backend is connected.'**
+  String get samplePreviewBanner;
+
+  /// No description provided for @soilTestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil Test'**
+  String get soilTestTitle;
+
+  /// No description provided for @plantScanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plant Scan'**
+  String get plantScanTitle;
+
+  /// No description provided for @askAgriAiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask AgriAI'**
+  String get askAgriAiTitle;
+
+  /// No description provided for @soilInformationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil Information'**
+  String get soilInformationTitle;
+
+  /// No description provided for @soilStatusHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthy'**
+  String get soilStatusHealthy;
+
+  /// No description provided for @soilPhLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'pH'**
+  String get soilPhLabel;
+
+  /// No description provided for @soilPhStatusOptimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Optimal'**
+  String get soilPhStatusOptimal;
+
+  /// No description provided for @soilNitrogenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'N'**
+  String get soilNitrogenLabel;
+
+  /// No description provided for @soilPhosphorusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'P'**
+  String get soilPhosphorusLabel;
+
+  /// No description provided for @soilPotassiumLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'K'**
+  String get soilPotassiumLabel;
+
+  /// No description provided for @recommendationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommendation'**
+  String get recommendationLabel;
+
+  /// No description provided for @agronomistAiTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Agronomist AI'**
+  String get agronomistAiTag;
+
+  /// No description provided for @sampleCropAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Consider growing wheat this season.'**
+  String get sampleCropAdvice;
+
+  /// No description provided for @irrigationScheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Irrigation Schedule'**
+  String get irrigationScheduleTitle;
+
+  /// No description provided for @detailsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get detailsAction;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navFarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm'**
+  String get navFarm;
+
+  /// No description provided for @navHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get navHistory;
+
+  /// No description provided for @navAi.
+  ///
+  /// In en, this message translates to:
+  /// **'AI'**
+  String get navAi;
+
+  /// No description provided for @featureComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature will be implemented in an upcoming phase.'**
+  String get featureComingSoon;
+
+  /// No description provided for @retryAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retryAction;
+
+  /// No description provided for @dashboardEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No farm profile yet'**
+  String get dashboardEmptyTitle;
+
+  /// No description provided for @dashboardEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete Farm Setup to view your farm dashboard.'**
+  String get dashboardEmptySubtitle;
+
+  /// No description provided for @dashboardErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load dashboard preview'**
+  String get dashboardErrorTitle;
 }
 
 class _AppLocalizationsDelegate

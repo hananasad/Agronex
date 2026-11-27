@@ -6,6 +6,11 @@ enum FieldError {
   phoneInvalid,
   passwordRequired,
   passwordTooShort,
+  farmNameRequired,
+  villageRequired,
+  districtRequired,
+  farmAreaRequired,
+  farmAreaInvalid,
 }
 
 abstract final class Validators {
@@ -32,6 +37,21 @@ abstract final class Validators {
     if (value == null || value.trim().length < 2) {
       return FieldError.nameRequired;
     }
+    return null;
+  }
+
+  static FieldError? requiredField(String? value, FieldError onEmpty) {
+    if (value == null || value.trim().isEmpty) {
+      return onEmpty;
+    }
+    return null;
+  }
+
+  static FieldError? farmArea(String? value) {
+    final trimmed = (value ?? '').trim();
+    if (trimmed.isEmpty) return FieldError.farmAreaRequired;
+    final parsed = double.tryParse(trimmed);
+    if (parsed == null || parsed <= 0) return FieldError.farmAreaInvalid;
     return null;
   }
 }

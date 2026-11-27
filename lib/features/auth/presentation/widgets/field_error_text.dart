@@ -10,5 +10,10 @@ String? fieldErrorText(AppLocalizations l10n, FieldError? error) {
     FieldError.phoneInvalid => l10n.errorPhoneInvalid,
     FieldError.passwordRequired => l10n.errorPasswordRequired,
     FieldError.passwordTooShort => l10n.errorPasswordShort,
+    FieldError.farmNameRequired => l10n.errorFarmNameRequired,
+    FieldError.villageRequired => l10n.errorVillageRequired,
+    FieldError.districtRequired => l10n.errorDistrictRequired,
+    FieldError.farmAreaRequired => l10n.errorFarmAreaRequired,
+    FieldError.farmAreaInvalid => l10n.errorFarmAreaInvalid,
   };
 }
