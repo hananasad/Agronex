@@ -1,15 +1,23 @@
 import 'package:flutter/material.dart';
 
-/// Provisional theme foundation.
-///
-/// The seed colour below is a PLACEHOLDER (a plain agricultural green). The
-/// real brand colours, fonts and spacing are measured from the UI reference
-/// in Phase 2 (Design System) and will replace these values.
-abstract final class AppTheme {
-  static const Color _provisionalSeed = Color(0xFF2E7D32);
+import 'app_colors.dart';
+import 'app_typography.dart';
 
-  static ThemeData get light => ThemeData(
-    useMaterial3: true,
-    colorScheme: ColorScheme.fromSeed(seedColor: _provisionalSeed),
-  );
+/// App-wide Material theme built from the design tokens in this folder.
+abstract final class AppTheme {
+  static ThemeData get light {
+    final scheme = ColorScheme.fromSeed(seedColor: AppColors.primary).copyWith(
+      primary: AppColors.primary,
+      surface: AppColors.surface,
+      error: AppColors.error,
+    );
+
+    return ThemeData(
+      useMaterial3: true,
+      colorScheme: scheme,
+      scaffoldBackgroundColor: AppColors.background,
+      fontFamily: AppTypography.latinFamily,
+      fontFamilyFallback: const [AppTypography.urduFamily],
+    );
+  }
 }

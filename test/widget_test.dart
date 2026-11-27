@@ -4,11 +4,11 @@ import 'package:agro_nex1/core/errors/app_exception.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('App starts and shows the Agronex name', (tester) async {
+  testWidgets('App starts on the Login screen', (tester) async {
     await tester.pumpWidget(const AgronexApp());
+    await tester.pumpAndSettle();
 
-    expect(find.text(AppConfig.appName), findsOneWidget);
-    expect(find.text('Phase 1: project foundation ready'), findsOneWidget);
+    expect(find.text('Welcome to Agronex'), findsOneWidget);
   });
 
   test('Only English and Urdu are configured as UI languages', () {

@@ -1,0 +1,14 @@
+import '../../../../core/utils/validators.dart';
+import '../../../../l10n/app_localizations.dart';
+
+/// Turns a [FieldError] into a message in the language currently selected.
+String? fieldErrorText(AppLocalizations l10n, FieldError? error) {
+  return switch (error) {
+    null => null,
+    FieldError.nameRequired => l10n.errorNameRequired,
+    FieldError.phoneRequired => l10n.errorPhoneRequired,
+    FieldError.phoneInvalid => l10n.errorPhoneInvalid,
+    FieldError.passwordRequired => l10n.errorPasswordRequired,
+    FieldError.passwordTooShort => l10n.errorPasswordShort,
+  };
+}

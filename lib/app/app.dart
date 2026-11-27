@@ -1,47 +1,54 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
-import '../core/config/app_config.dart';
 import '../core/theme/app_theme.dart';
+import '../features/auth/presentation/screens/login_screen.dart';
+import '../l10n/app_localizations.dart';
+import 'locale_scope.dart';
 
 /// Root widget of Agronex.
 ///
-/// Routing (go_router) and state management (Riverpod) are only proposed and
-/// are not installed yet, so the app currently shows one temporary screen.
-class AgronexApp extends StatelessWidget {
+/// Routing (go_router) and state management (Riverpod) are not installed.
+/// Screens are opened with Flutter's built-in Navigator until a router is
+/// really needed.
+class AgronexApp extends StatefulWidget {
   const AgronexApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: AppConfig.appName,
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      home: const _FoundationPlaceholder(),
-    );
-  }
+  State<AgronexApp> createState() => _AgronexAppState();
 }
 
-/// TEMPORARY placeholder. It is not one of the eight reference screens and
-/// will be replaced when the Login screen is built in Phase 2.
-class _FoundationPlaceholder extends StatelessWidget {
-  const _FoundationPlaceholder();
+class _AgronexAppState extends State<AgronexApp> {
+  final LocaleController _localeController = LocaleController();
+
+  @override
+  void dispose() {
+    _localeController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    return Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(AppConfig.appName, style: textTheme.headlineLarge),
-            const SizedBox(height: 8),
-            Text(
-              'Phase 1: project foundation ready',
-              style: textTheme.bodyMedium,
-            ),
-          ],
-        ),
+    return LocaleScope(
+      controller: _localeController,
+      child: ListenableBuilder(
+        listenable: _localeController,
+        builder: (context, _) {
+          return MaterialApp(
+            onGenerateTitle: (context) => AppLocalizations.of(context).appName,
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.light,
+            locale: _localeController.locale,
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            home: const LoginScreen(),
+          );
+        },
       ),
     );
   }

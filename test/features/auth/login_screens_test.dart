@@ -1,0 +1,95 @@
+import 'package:agro_nex1/app/app.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+Future<void> _pumpApp(WidgetTester tester) async {
+  tester.view.physicalSize = const Size(1170, 2532);
+  tester.view.devicePixelRatio = 3;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(const AgronexApp());
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  testWidgets('Login shows the reference elements', (tester) async {
+    await _pumpApp(tester);
+
+    expect(find.text('Phone Number'), findsOneWidget);
+    expect(find.text('موبائل نمبر'), findsOneWidget);
+    expect(find.text('Password'), findsOneWidget);
+    expect(find.text('Login'), findsOneWidget);
+    expect(find.text("Don't have an account?"), findsOneWidget);
+    expect(find.text('English'), findsOneWidget);
+    expect(find.text('اردو'), findsOneWidget);
+    expect(find.text('Trusted by 10,000+ Pakistani Farmers'), findsOneWidget);
+  });
+
+  testWidgets('Empty form shows English errors', (tester) async {
+    await _pumpApp(tester);
+
+    await tester.tap(find.text('Login'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Please enter your phone number.'), findsOneWidget);
+    expect(find.text('Please enter your password.'), findsOneWidget);
+  });
+
+  testWidgets('Password is hidden until the eye is tapped', (tester) async {
+    await _pumpApp(tester);
+
+    EditableText passwordField() => tester.widget<EditableText>(
+      find.descendant(
+        of: find.byType(TextFormField).at(1),
+        matching: find.byType(EditableText),
+      ),
+    );
+
+    expect(passwordField().obscureText, isTrue);
+    await tester.tap(find.byIcon(Icons.visibility_outlined));
+    await tester.pump();
+    expect(passwordField().obscureText, isFalse);
+  });
+
+  testWidgets('Switching to Urdu uses right-to-left and Urdu errors', (
+    tester,
+  ) async {
+    await _pumpApp(tester);
+
+    await tester.tap(find.text('اردو'));
+    await tester.pumpAndSettle();
+
+    final direction = Directionality.of(tester.element(find.byType(Scaffold)));
+    expect(direction, TextDirection.rtl);
+
+    await tester.tap(find.text('لاگ ان'));
+    await tester.pumpAndSettle();
+    expect(find.text('براہ کرم اپنا فون نمبر درج کریں۔'), findsOneWidget);
+  });
+
+  testWidgets('Valid input never pretends the login worked', (tester) async {
+    await _pumpApp(tester);
+
+    await tester.enterText(find.byType(TextFormField).at(0), '0300 1234567');
+    await tester.enterText(find.byType(TextFormField).at(1), 'password123');
+    await tester.tap(find.text('Login'));
+    await tester.pump();
+
+    expect(find.textContaining('not connected to the server'), findsOneWidget);
+  });
+
+  testWidgets('Sign Up opens with name, phone and password', (tester) async {
+    await _pumpApp(tester);
+
+    await tester.tap(find.text('Sign Up'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Farmer Name'), findsOneWidget);
+    expect(find.text('Phone Number'), findsOneWidget);
+    expect(find.text('Password'), findsOneWidget);
+    expect(find.text('Create Account'), findsOneWidget);
+
+    await tester.tap(find.text('Create Account'));
+    await tester.pumpAndSettle();
+    expect(find.text('Please enter your name.'), findsOneWidget);
+  });
+}
