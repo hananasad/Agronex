@@ -23,7 +23,7 @@ void main() {
     expect(find.textContaining('Skip'), findsOneWidget);
   });
 
-  testWidgets('Get Started navigates to Login and preserves Sign Up flow', (
+  testWidgets('Get Started navigates to Login and Sign Up opens Farm Setup', (
     tester,
   ) async {
     await _pumpOnboarding(tester);
@@ -36,7 +36,7 @@ void main() {
 
     await tester.tap(find.text('Sign Up'));
     await tester.pumpAndSettle();
-    expect(find.text('Create Account'), findsOneWidget);
+    expect(find.text('FARM NAME'), findsOneWidget);
   });
 
   testWidgets('Skip navigates to Login', (tester) async {

@@ -1,6 +1,10 @@
 import 'package:agro_nex1/app/app.dart';
+import 'package:agro_nex1/app/locale_scope.dart';
 import 'package:agro_nex1/core/constants/app_routes.dart';
+import 'package:agro_nex1/features/auth/presentation/screens/sign_up_screen.dart';
+import 'package:agro_nex1/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Future<void> _pumpApp(WidgetTester tester) async {
@@ -78,10 +82,48 @@ void main() {
     expect(find.textContaining('not connected to the server'), findsOneWidget);
   });
 
-  testWidgets('Sign Up opens with name, phone and password', (tester) async {
+  testWidgets('Sign Up temporarily navigates to Farm Setup then Dashboard', (
+    tester,
+  ) async {
     await _pumpApp(tester);
 
     await tester.tap(find.text('Sign Up'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('FARM NAME'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Continue'));
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Home Dashboard'), findsOneWidget);
+  });
+
+  testWidgets('SignUpScreen still has name, phone and password validation', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    final controller = LocaleController();
+    addTearDown(controller.dispose);
+
+    await tester.pumpWidget(
+      LocaleScope(
+        controller: controller,
+        child: MaterialApp(
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          home: const SignUpScreen(),
+        ),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('Farmer Name'), findsOneWidget);

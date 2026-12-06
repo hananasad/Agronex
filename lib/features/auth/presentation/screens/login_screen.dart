@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../../core/constants/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/utils/validators.dart';
@@ -11,7 +12,6 @@ import '../../../../shared/widgets/inputs/app_text_field.dart';
 import '../widgets/auth_account_link.dart';
 import '../widgets/auth_layout.dart';
 import '../widgets/field_error_text.dart';
-import 'sign_up_screen.dart';
 
 /// Login screen (UI reference page 1): phone number + password.
 ///
@@ -47,8 +47,9 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _openSignUp() {
-    Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: (_) => const SignUpScreen()));
+    // TEMPORARY: Navigate directly to Farm Setup until backend auth is added.
+    // To restore: push MaterialPageRoute(builder: (_) => const SignUpScreen()).
+    Navigator.of(context).pushNamed(AppRoutes.farmSetup);
   }
 
   @override
