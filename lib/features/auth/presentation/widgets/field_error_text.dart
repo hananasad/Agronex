@@ -15,5 +15,12 @@ String? fieldErrorText(AppLocalizations l10n, FieldError? error) {
     FieldError.districtRequired => l10n.errorDistrictRequired,
     FieldError.farmAreaRequired => l10n.errorFarmAreaRequired,
     FieldError.farmAreaInvalid => l10n.errorFarmAreaInvalid,
+    FieldError.soilPhRequired => l10n.errorSoilPhRequired,
+    FieldError.soilPhInvalid => l10n.errorSoilPhInvalid,
+    FieldError.soilNutrientRequired => l10n.errorSoilNutrientRequired,
+    FieldError.soilNutrientInvalid => l10n.errorSoilNutrientInvalid,
+    FieldError.soilMoistureInvalid => l10n.errorSoilMoistureInvalid,
+    FieldError.soilTemperatureInvalid => l10n.errorSoilTemperatureInvalid,
+    FieldError.soilEcInvalid => l10n.errorSoilEcInvalid,
   };
 }

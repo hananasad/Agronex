@@ -553,6 +553,318 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not load dashboard preview'**
   String get dashboardErrorTitle;
+
+  /// No description provided for @precisionAgronomyTag.
+  ///
+  /// In en, this message translates to:
+  /// **'PRECISION AGRONOMY'**
+  String get precisionAgronomyTag;
+
+  /// No description provided for @diagnosticLabParameters.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostic Lab Parameters'**
+  String get diagnosticLabParameters;
+
+  /// No description provided for @enterSoilManually.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter soil parameters manually'**
+  String get enterSoilManually;
+
+  /// No description provided for @soilPhFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil pH'**
+  String get soilPhFieldLabel;
+
+  /// No description provided for @nitrogenFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Nitrogen (N)'**
+  String get nitrogenFieldLabel;
+
+  /// No description provided for @phosphorusFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phosphorus (P)'**
+  String get phosphorusFieldLabel;
+
+  /// No description provided for @potassiumFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Potassium (K)'**
+  String get potassiumFieldLabel;
+
+  /// No description provided for @additionalSensorParams.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional Parameters (Moisture, Temp, EC)'**
+  String get additionalSensorParams;
+
+  /// No description provided for @moistureFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil Moisture (%)'**
+  String get moistureFieldLabel;
+
+  /// No description provided for @temperatureFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil Temperature (°C)'**
+  String get temperatureFieldLabel;
+
+  /// No description provided for @ecFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Electrical Conductivity (EC)'**
+  String get ecFieldLabel;
+
+  /// No description provided for @optionalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get optionalHint;
+
+  /// No description provided for @standardFertileRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard Fertile Range'**
+  String get standardFertileRange;
+
+  /// No description provided for @analyzeSoilAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyze Soil'**
+  String get analyzeSoilAction;
+
+  /// No description provided for @scanSensorStickAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Or scan digital sensor stick report'**
+  String get scanSensorStickAction;
+
+  /// No description provided for @sensorComingSoonMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Soil Analyzer (ESP32) hardware integration is scheduled for Phase 11.'**
+  String get sensorComingSoonMessage;
+
+  /// No description provided for @manualLabSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual Lab'**
+  String get manualLabSource;
+
+  /// No description provided for @smartAnalyzerSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Analyzer'**
+  String get smartAnalyzerSource;
+
+  /// No description provided for @soilReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil Report'**
+  String get soilReportTitle;
+
+  /// No description provided for @soilConditionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil Condition'**
+  String get soilConditionTitle;
+
+  /// No description provided for @previewStatusBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'PREVIEW ONLY'**
+  String get previewStatusBadge;
+
+  /// No description provided for @previewStatusNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview only — final soil analysis & thresholds connect in Backend/AI phases.'**
+  String get previewStatusNote;
+
+  /// No description provided for @measuredParametersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured Parameters'**
+  String get measuredParametersTitle;
+
+  /// No description provided for @notMeasuredLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Not measured'**
+  String get notMeasuredLabel;
+
+  /// No description provided for @cropSuitabilityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop Suitability'**
+  String get cropSuitabilityTitle;
+
+  /// No description provided for @pendingAiPhase7.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending AI (Phase 7)'**
+  String get pendingAiPhase7;
+
+  /// No description provided for @cropSuitabilityPendingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop suitability scores require the trained AI model in Phase 7.'**
+  String get cropSuitabilityPendingNote;
+
+  /// No description provided for @recommendationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommendations'**
+  String get recommendationsTitle;
+
+  /// No description provided for @sampleGuidanceBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample Guidance'**
+  String get sampleGuidanceBadge;
+
+  /// No description provided for @sampleRecommendationMoisture.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep soil moisture balanced (general sample guidance).'**
+  String get sampleRecommendationMoisture;
+
+  /// No description provided for @sampleRecommendationCompost.
+  ///
+  /// In en, this message translates to:
+  /// **'Add organic compost where needed (general sample guidance).'**
+  String get sampleRecommendationCompost;
+
+  /// No description provided for @saveReportAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Report'**
+  String get saveReportAction;
+
+  /// No description provided for @reportSavedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Report saved to session history.'**
+  String get reportSavedMessage;
+
+  /// No description provided for @alreadySavedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This report is already in your session history.'**
+  String get alreadySavedMessage;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil Test History'**
+  String get historyTitle;
+
+  /// No description provided for @historySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'In-memory session records & sample entries'**
+  String get historySubtitle;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @newSoilTestAction.
+  ///
+  /// In en, this message translates to:
+  /// **'New Soil Test'**
+  String get newSoilTestAction;
+
+  /// No description provided for @sampleRecordBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample'**
+  String get sampleRecordBadge;
+
+  /// No description provided for @savedSessionBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get savedSessionBadge;
+
+  /// No description provided for @historyEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No soil reports match this filter'**
+  String get historyEmptyTitle;
+
+  /// No description provided for @historyEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Run a Soil Test and tap Save Report to add one.'**
+  String get historyEmptySubtitle;
+
+  /// No description provided for @errorSoilPhRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter soil pH.'**
+  String get errorSoilPhRequired;
+
+  /// No description provided for @errorSoilPhInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid pH between 0 and 14.'**
+  String get errorSoilPhInvalid;
+
+  /// No description provided for @errorSoilNutrientRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a value.'**
+  String get errorSoilNutrientRequired;
+
+  /// No description provided for @errorSoilNutrientInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid value between 0 and 2000 ppm.'**
+  String get errorSoilNutrientInvalid;
+
+  /// No description provided for @errorSoilMoistureInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Moisture must be between 0 and 100%.'**
+  String get errorSoilMoistureInvalid;
+
+  /// No description provided for @errorSoilTemperatureInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature must be between -20 and 70 °C.'**
+  String get errorSoilTemperatureInvalid;
+
+  /// No description provided for @errorSoilEcInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'EC must be between 0 and 50 mS/cm.'**
+  String get errorSoilEcInvalid;
+
+  /// No description provided for @onboardingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Get soil testing, crop recommendations, and farming guidance tailored for your fields.'**
+  String get onboardingDescription;
+
+  /// No description provided for @getStartedAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get getStartedAction;
+
+  /// No description provided for @skipAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skipAction;
 }
 
 class _AppLocalizationsDelegate

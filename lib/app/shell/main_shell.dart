@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../../core/constants/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_dimens.dart';
 import '../../core/theme/app_typography.dart';
 import '../../features/dashboard/presentation/screens/home_dashboard_screen.dart';
 import '../../features/farm/presentation/screens/farm_setup_screen.dart';
+import '../../features/history/presentation/screens/history_screen.dart';
 import '../../l10n/app_localizations.dart';
 import '../../l10n/bilingual.dart';
 import '../../shared/widgets/layout/agronex_top_bar.dart';
@@ -57,12 +59,17 @@ class _MainShellState extends State<MainShell> {
               child: switch (_index) {
                 0 => HomeDashboardScreen(
                   onOpenFarmSetup: () => setState(() => _index = 1),
+                  onSoilTest: () async {
+                    await Navigator.of(context).pushNamed(AppRoutes.soilTest);
+                    if (mounted) setState(() {});
+                  },
                 ),
                 1 => const FarmSetupScreen(embeddedInShell: true),
-                2 => _TabPlaceholder(
-                  icon: Icons.history_rounded,
-                  title: '${en.navHistory} • ${ur.navHistory}',
-                  message: l10n.featureComingSoon,
+                2 => HistoryScreen(
+                  onRunNewTest: () async {
+                    await Navigator.of(context).pushNamed(AppRoutes.soilTest);
+                    if (mounted) setState(() {});
+                  },
                 ),
                 _ => _TabPlaceholder(
                   icon: Icons.psychology_outlined,

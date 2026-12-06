@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer soft green circle -->
+    <path
+        android:fillColor="#E3F5E4"
+        android:pathData="M54,18 A36,36 0 1,0 54,90 A36,36 0 1,0 54,18 Z" />
+    <!-- Inner Agronex dark green circle -->
+    <path
+        android:fillColor="#185028"
+        android:pathData="M54,26 A28,28 0 1,0 54,82 A28,28 0 1,0 54,26 Z" />
+    <!-- White leaf emblem -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,66 C38,52 46,38 66,38 C66,58 54,68 42,66 Z" />
+    <!-- Leaf vein -->
+    <path
+        android:strokeColor="#185028"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:pathData="M41,67 L58,48" />
+</vector>

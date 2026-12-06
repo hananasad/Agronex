@@ -44,7 +44,7 @@ void main() {
 
     await tester.tap(find.text('History'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('upcoming phase'), findsOneWidget);
+    expect(find.text('Soil Test History'), findsOneWidget);
 
     await tester.tap(find.text('AI'));
     await tester.pumpAndSettle();

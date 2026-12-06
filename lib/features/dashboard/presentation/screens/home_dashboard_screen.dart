@@ -27,6 +27,7 @@ class HomeDashboardScreen extends StatelessWidget {
     this.summary = DashboardSummary.samplePreview,
     this.onRetry,
     this.onOpenFarmSetup,
+    this.onSoilTest,
   });
 
   final DashboardViewState viewState;
@@ -34,6 +35,7 @@ class HomeDashboardScreen extends StatelessWidget {
   final DashboardSummary summary;
   final VoidCallback? onRetry;
   final VoidCallback? onOpenFarmSetup;
+  final VoidCallback? onSoilTest;
 
   void _showComingSoon(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -122,7 +124,7 @@ class HomeDashboardScreen extends StatelessWidget {
               WeatherSummaryCard(summary: summary, district: profile.district),
               const SizedBox(height: AppSpacing.md),
               QuickActionsRow(
-                onSoilTest: () => _showComingSoon(context),
+                onSoilTest: onSoilTest ?? () => _showComingSoon(context),
                 onPlantScan: () => _showComingSoon(context),
                 onAskAi: () => _showComingSoon(context),
               ),

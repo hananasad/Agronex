@@ -11,6 +11,13 @@ enum FieldError {
   districtRequired,
   farmAreaRequired,
   farmAreaInvalid,
+  soilPhRequired,
+  soilPhInvalid,
+  soilNutrientRequired,
+  soilNutrientInvalid,
+  soilMoistureInvalid,
+  soilTemperatureInvalid,
+  soilEcInvalid,
 }
 
 abstract final class Validators {
@@ -52,6 +59,56 @@ abstract final class Validators {
     if (trimmed.isEmpty) return FieldError.farmAreaRequired;
     final parsed = double.tryParse(trimmed);
     if (parsed == null || parsed <= 0) return FieldError.farmAreaInvalid;
+    return null;
+  }
+
+  static FieldError? soilPh(String? value) {
+    final trimmed = (value ?? '').trim();
+    if (trimmed.isEmpty) return FieldError.soilPhRequired;
+    final parsed = double.tryParse(trimmed);
+    if (parsed == null || parsed < 0 || parsed > 14) {
+      return FieldError.soilPhInvalid;
+    }
+    return null;
+  }
+
+  static FieldError? soilNutrient(String? value) {
+    final trimmed = (value ?? '').trim();
+    if (trimmed.isEmpty) return FieldError.soilNutrientRequired;
+    final parsed = double.tryParse(trimmed);
+    if (parsed == null || parsed < 0 || parsed > 2000) {
+      return FieldError.soilNutrientInvalid;
+    }
+    return null;
+  }
+
+  static FieldError? optionalMoisture(String? value) {
+    final trimmed = (value ?? '').trim();
+    if (trimmed.isEmpty) return null;
+    final parsed = double.tryParse(trimmed);
+    if (parsed == null || parsed < 0 || parsed > 100) {
+      return FieldError.soilMoistureInvalid;
+    }
+    return null;
+  }
+
+  static FieldError? optionalTemperature(String? value) {
+    final trimmed = (value ?? '').trim();
+    if (trimmed.isEmpty) return null;
+    final parsed = double.tryParse(trimmed);
+    if (parsed == null || parsed < -20 || parsed > 70) {
+      return FieldError.soilTemperatureInvalid;
+    }
+    return null;
+  }
+
+  static FieldError? optionalEc(String? value) {
+    final trimmed = (value ?? '').trim();
+    if (trimmed.isEmpty) return null;
+    final parsed = double.tryParse(trimmed);
+    if (parsed == null || parsed < 0 || parsed > 50) {
+      return FieldError.soilEcInvalid;
+    }
     return null;
   }
 }

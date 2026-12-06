@@ -1,5 +1,6 @@
 /// Route paths for the 8 reference screens. Wiring to a router comes later.
 abstract final class AppRoutes {
+  static const onboarding = '/onboarding';
   static const login = '/login';
   static const farmSetup = '/farm-setup';
   static const home = '/home';

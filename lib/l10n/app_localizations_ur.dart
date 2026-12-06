@@ -242,4 +242,171 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get dashboardErrorTitle => 'ڈیش بورڈ لوڈ نہیں ہو سکا';
+
+  @override
+  String get precisionAgronomyTag => 'جدید زراعت';
+
+  @override
+  String get diagnosticLabParameters => 'لیبارٹری مٹی کے پیرامیٹرز';
+
+  @override
+  String get enterSoilManually => 'اپنی مٹی کی معلومات درج کریں';
+
+  @override
+  String get soilPhFieldLabel => 'مٹی کا پی ایچ';
+
+  @override
+  String get nitrogenFieldLabel => 'نائٹروجن';
+
+  @override
+  String get phosphorusFieldLabel => 'فاسفورس';
+
+  @override
+  String get potassiumFieldLabel => 'پوٹاشیم';
+
+  @override
+  String get additionalSensorParams =>
+      'اضافی پیرامیٹرز (نمی، درجہ حرارت، ای سی)';
+
+  @override
+  String get moistureFieldLabel => 'مٹی کی نمی (%)';
+
+  @override
+  String get temperatureFieldLabel => 'درجہ حرارت (°C)';
+
+  @override
+  String get ecFieldLabel => 'برقی موصلیت (EC)';
+
+  @override
+  String get optionalHint => 'اختیاری';
+
+  @override
+  String get standardFertileRange => 'معیاری زرخیز تناسب';
+
+  @override
+  String get analyzeSoilAction => 'مٹی کا تجزیہ کریں';
+
+  @override
+  String get scanSensorStickAction => 'یا ڈیجیٹل سینسر اسٹک رپورٹ اسکین کریں';
+
+  @override
+  String get sensorComingSoonMessage =>
+      'سمارٹ سوائل اینالائزر (ESP32) ہارڈویئر فیز 11 میں شامل کیا جائے گا۔';
+
+  @override
+  String get manualLabSource => 'دستی لیب';
+
+  @override
+  String get smartAnalyzerSource => 'اسمارٹ اینالائزر';
+
+  @override
+  String get soilReportTitle => 'مٹی کی رپورٹ';
+
+  @override
+  String get soilConditionTitle => 'مٹی کی حالت';
+
+  @override
+  String get previewStatusBadge => 'صرف پیش نظارہ';
+
+  @override
+  String get previewStatusNote =>
+      'صرف پیش نظارہ — حتمی تجزیہ بیک اینڈ اور اے آئی فیز کے بعد دستیاب ہوگا۔';
+
+  @override
+  String get measuredParametersTitle => 'درج شدہ معلومات';
+
+  @override
+  String get notMeasuredLabel => 'درج نہیں';
+
+  @override
+  String get cropSuitabilityTitle => 'موزوں فصلیں';
+
+  @override
+  String get pendingAiPhase7 => 'فیز 7 (AI ماڈل)';
+
+  @override
+  String get cropSuitabilityPendingNote =>
+      'فصلوں کی موزوں ترین سفارشات فیز 7 میں AI ماڈل کے بعد دستیاب ہوں گی۔';
+
+  @override
+  String get recommendationsTitle => 'تجاویز';
+
+  @override
+  String get sampleGuidanceBadge => 'نمونہ رہنمائی';
+
+  @override
+  String get sampleRecommendationMoisture =>
+      'مٹی میں نمی متوازن رکھیں (عمومی نمونہ رہنمائی)۔';
+
+  @override
+  String get sampleRecommendationCompost =>
+      'نامیاتی کھاد استعمال کریں (عمومی نمونہ رہنمائی)۔';
+
+  @override
+  String get saveReportAction => 'رپورٹ محفوظ کریں';
+
+  @override
+  String get reportSavedMessage => 'رپورٹ سیشن ہسٹری میں محفوظ ہو گئی۔';
+
+  @override
+  String get alreadySavedMessage => 'یہ رپورٹ پہلے ہی ہسٹری میں موجود ہے۔';
+
+  @override
+  String get historyTitle => 'مٹی کے ٹیسٹ کی تاریخ';
+
+  @override
+  String get historySubtitle => 'سیشن ریکارڈز اور نمونہ ٹیسٹ';
+
+  @override
+  String get filterAll => 'سب';
+
+  @override
+  String get newSoilTestAction => 'نیا ٹیسٹ';
+
+  @override
+  String get sampleRecordBadge => 'نمونہ';
+
+  @override
+  String get savedSessionBadge => 'محفوظ شدہ';
+
+  @override
+  String get historyEmptyTitle => 'اس فلٹر میں کوئی رپورٹ نہیں';
+
+  @override
+  String get historyEmptySubtitle =>
+      'نیا مٹی کا ٹیسٹ کریں اور رپورٹ محفوظ کریں۔';
+
+  @override
+  String get errorSoilPhRequired => 'براہ کرم مٹی کا پی ایچ درج کریں۔';
+
+  @override
+  String get errorSoilPhInvalid => '0 سے 14 کے درمیان درست پی ایچ درج کریں۔';
+
+  @override
+  String get errorSoilNutrientRequired => 'براہ کرم قدر درج کریں۔';
+
+  @override
+  String get errorSoilNutrientInvalid =>
+      '0 سے 2000 ppm کے درمیان درست قدر درج کریں۔';
+
+  @override
+  String get errorSoilMoistureInvalid =>
+      'نمی 0 سے 100 فیصد کے درمیان ہونی چاہیے۔';
+
+  @override
+  String get errorSoilTemperatureInvalid =>
+      'درجہ حرارت -20 سے 70 °C کے درمیان ہونا چاہیے۔';
+
+  @override
+  String get errorSoilEcInvalid => 'EC کی قدر 0 سے 50 کے درمیان ہونی چاہیے۔';
+
+  @override
+  String get onboardingDescription =>
+      'اپنے کھیتوں کے لیے مٹی کی جانچ، فصلوں کے مشورے اور زرعی رہنمائی حاصل کریں۔';
+
+  @override
+  String get getStartedAction => 'شروع کریں';
+
+  @override
+  String get skipAction => 'چھوڑیں';
 }

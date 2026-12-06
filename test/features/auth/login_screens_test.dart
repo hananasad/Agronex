@@ -1,4 +1,5 @@
 import 'package:agro_nex1/app/app.dart';
+import 'package:agro_nex1/core/constants/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -6,7 +7,7 @@ Future<void> _pumpApp(WidgetTester tester) async {
   tester.view.physicalSize = const Size(1170, 2532);
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
-  await tester.pumpWidget(const AgronexApp());
+  await tester.pumpWidget(const AgronexApp(initialRoute: AppRoutes.login));
   await tester.pumpAndSettle();
 }
 

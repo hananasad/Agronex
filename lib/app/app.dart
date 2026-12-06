@@ -5,6 +5,10 @@ import '../core/constants/app_routes.dart';
 import '../core/theme/app_theme.dart';
 import '../features/auth/presentation/screens/login_screen.dart';
 import '../features/farm/presentation/screens/farm_setup_screen.dart';
+import '../features/onboarding/presentation/screens/onboarding_screen.dart';
+import '../features/soil_report/presentation/screens/soil_report_screen.dart';
+import '../features/soil_test/data/models/soil_test_record.dart';
+import '../features/soil_test/presentation/screens/soil_test_screen.dart';
 import '../l10n/app_localizations.dart';
 import 'locale_scope.dart';
 import 'shell/main_shell.dart';
@@ -19,7 +23,7 @@ class AgronexApp extends StatefulWidget {
 
   static const String _envInitialRoute = String.fromEnvironment(
     'INITIAL_ROUTE',
-    defaultValue: AppRoutes.login,
+    defaultValue: AppRoutes.onboarding,
   );
 
   final String? initialRoute;
@@ -59,10 +63,45 @@ class _AgronexAppState extends State<AgronexApp> {
               GlobalCupertinoLocalizations.delegate,
             ],
             initialRoute: startRoute,
-            routes: {
-              AppRoutes.login: (_) => const LoginScreen(),
-              AppRoutes.farmSetup: (_) => const FarmSetupScreen(),
-              AppRoutes.home: (_) => const MainShell(),
+            onGenerateRoute: (settings) {
+              return switch (settings.name) {
+                AppRoutes.onboarding => MaterialPageRoute<void>(
+                  settings: settings,
+                  builder: (_) => const OnboardingScreen(),
+                ),
+                AppRoutes.login => MaterialPageRoute<void>(
+                  settings: settings,
+                  builder: (_) => const LoginScreen(),
+                ),
+                AppRoutes.farmSetup => MaterialPageRoute<void>(
+                  settings: settings,
+                  builder: (_) => const FarmSetupScreen(),
+                ),
+                AppRoutes.home => MaterialPageRoute<void>(
+                  settings: settings,
+                  builder: (_) => const MainShell(),
+                ),
+                AppRoutes.history => MaterialPageRoute<void>(
+                  settings: settings,
+                  builder: (_) => const MainShell(initialIndex: 2),
+                ),
+                AppRoutes.soilTest => MaterialPageRoute<void>(
+                  settings: settings,
+                  builder: (_) => const SoilTestScreen(),
+                ),
+                AppRoutes.soilReport => MaterialPageRoute<void>(
+                  settings: settings,
+                  builder: (_) => SoilReportScreen(
+                    record: settings.arguments is SoilTestRecord
+                        ? settings.arguments! as SoilTestRecord
+                        : null,
+                  ),
+                ),
+                _ => MaterialPageRoute<void>(
+                  settings: settings,
+                  builder: (_) => const LoginScreen(),
+                ),
+              };
             },
           );
         },

@@ -242,4 +242,171 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashboardErrorTitle => 'Could not load dashboard preview';
+
+  @override
+  String get precisionAgronomyTag => 'PRECISION AGRONOMY';
+
+  @override
+  String get diagnosticLabParameters => 'Diagnostic Lab Parameters';
+
+  @override
+  String get enterSoilManually => 'Enter soil parameters manually';
+
+  @override
+  String get soilPhFieldLabel => 'Soil pH';
+
+  @override
+  String get nitrogenFieldLabel => 'Nitrogen (N)';
+
+  @override
+  String get phosphorusFieldLabel => 'Phosphorus (P)';
+
+  @override
+  String get potassiumFieldLabel => 'Potassium (K)';
+
+  @override
+  String get additionalSensorParams =>
+      'Additional Parameters (Moisture, Temp, EC)';
+
+  @override
+  String get moistureFieldLabel => 'Soil Moisture (%)';
+
+  @override
+  String get temperatureFieldLabel => 'Soil Temperature (°C)';
+
+  @override
+  String get ecFieldLabel => 'Electrical Conductivity (EC)';
+
+  @override
+  String get optionalHint => 'Optional';
+
+  @override
+  String get standardFertileRange => 'Standard Fertile Range';
+
+  @override
+  String get analyzeSoilAction => 'Analyze Soil';
+
+  @override
+  String get scanSensorStickAction => 'Or scan digital sensor stick report';
+
+  @override
+  String get sensorComingSoonMessage =>
+      'Smart Soil Analyzer (ESP32) hardware integration is scheduled for Phase 11.';
+
+  @override
+  String get manualLabSource => 'Manual Lab';
+
+  @override
+  String get smartAnalyzerSource => 'Smart Analyzer';
+
+  @override
+  String get soilReportTitle => 'Soil Report';
+
+  @override
+  String get soilConditionTitle => 'Soil Condition';
+
+  @override
+  String get previewStatusBadge => 'PREVIEW ONLY';
+
+  @override
+  String get previewStatusNote =>
+      'Preview only — final soil analysis & thresholds connect in Backend/AI phases.';
+
+  @override
+  String get measuredParametersTitle => 'Measured Parameters';
+
+  @override
+  String get notMeasuredLabel => 'Not measured';
+
+  @override
+  String get cropSuitabilityTitle => 'Crop Suitability';
+
+  @override
+  String get pendingAiPhase7 => 'Pending AI (Phase 7)';
+
+  @override
+  String get cropSuitabilityPendingNote =>
+      'Crop suitability scores require the trained AI model in Phase 7.';
+
+  @override
+  String get recommendationsTitle => 'Recommendations';
+
+  @override
+  String get sampleGuidanceBadge => 'Sample Guidance';
+
+  @override
+  String get sampleRecommendationMoisture =>
+      'Keep soil moisture balanced (general sample guidance).';
+
+  @override
+  String get sampleRecommendationCompost =>
+      'Add organic compost where needed (general sample guidance).';
+
+  @override
+  String get saveReportAction => 'Save Report';
+
+  @override
+  String get reportSavedMessage => 'Report saved to session history.';
+
+  @override
+  String get alreadySavedMessage =>
+      'This report is already in your session history.';
+
+  @override
+  String get historyTitle => 'Soil Test History';
+
+  @override
+  String get historySubtitle => 'In-memory session records & sample entries';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get newSoilTestAction => 'New Soil Test';
+
+  @override
+  String get sampleRecordBadge => 'Sample';
+
+  @override
+  String get savedSessionBadge => 'Saved';
+
+  @override
+  String get historyEmptyTitle => 'No soil reports match this filter';
+
+  @override
+  String get historyEmptySubtitle =>
+      'Run a Soil Test and tap Save Report to add one.';
+
+  @override
+  String get errorSoilPhRequired => 'Please enter soil pH.';
+
+  @override
+  String get errorSoilPhInvalid => 'Enter a valid pH between 0 and 14.';
+
+  @override
+  String get errorSoilNutrientRequired => 'Please enter a value.';
+
+  @override
+  String get errorSoilNutrientInvalid =>
+      'Enter a valid value between 0 and 2000 ppm.';
+
+  @override
+  String get errorSoilMoistureInvalid => 'Moisture must be between 0 and 100%.';
+
+  @override
+  String get errorSoilTemperatureInvalid =>
+      'Temperature must be between -20 and 70 °C.';
+
+  @override
+  String get errorSoilEcInvalid => 'EC must be between 0 and 50 mS/cm.';
+
+  @override
+  String get onboardingDescription =>
+      'Get soil testing, crop recommendations, and farming guidance tailored for your fields.';
+
+  @override
+  String get getStartedAction => 'Get Started';
+
+  @override
+  String get skipAction => 'Skip';
 }
