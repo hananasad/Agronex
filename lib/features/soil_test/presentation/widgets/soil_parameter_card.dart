@@ -11,8 +11,7 @@ class SoilParameterCard extends StatelessWidget {
     super.key,
     required this.icon,
     required this.iconColor,
-    required this.labelEnglish,
-    required this.labelUrdu,
+    required this.label,
     required this.controller,
     required this.hint,
     this.unit,
@@ -22,8 +21,7 @@ class SoilParameterCard extends StatelessWidget {
 
   final IconData icon;
   final Color iconColor;
-  final String labelEnglish;
-  final String labelUrdu;
+  final String label;
   final TextEditingController controller;
   final String hint;
   final String? unit;
@@ -62,24 +60,14 @@ class SoilParameterCard extends StatelessWidget {
           ),
           const SizedBox(width: AppSpacing.md),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  labelEnglish,
-                  style: AppTypography.latin(size: 15, weight: FontWeight.w700),
-                ),
-                Text(
-                  labelUrdu,
-                  textDirection: TextDirection.rtl,
-                  style: AppTypography.urdu(
-                    size: 13,
-                    weight: FontWeight.w500,
-                    color: AppColors.textSecondary,
-                    height: 1.5,
-                  ),
-                ),
-              ],
+            child: Text(
+              label,
+              style: AppTypography.localized(
+                context,
+                size: 15,
+                weight: FontWeight.w700,
+                height: 1.4,
+              ),
             ),
           ),
           const SizedBox(width: AppSpacing.sm),
@@ -104,10 +92,12 @@ class SoilParameterCard extends StatelessWidget {
               ),
               decoration: InputDecoration(
                 hintText: hint,
-                hintStyle: AppTypography.latin(
+                hintStyle: AppTypography.localized(
+                  context,
                   size: 13,
                   weight: FontWeight.w500,
                   color: AppColors.textHint,
+                  height: 1.4,
                 ),
                 suffixText: unit,
                 suffixStyle: AppTypography.latin(

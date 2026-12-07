@@ -4,26 +4,20 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../../shared/widgets/inputs/language_toggle.dart';
 import 'auth_hero.dart';
 
-/// Page frame shared by Login and Sign Up: soft green background, tagline,
-/// hero photo, white form card, account link, language toggle, trust line.
+/// Page frame shared by Login and Sign Up.
 class AuthLayout extends StatelessWidget {
   const AuthLayout({
     super.key,
-    required this.heroTitleEnglish,
-    required this.heroTitleUrdu,
-    required this.heroSubtitleEnglish,
-    required this.heroSubtitleUrdu,
+    required this.heroTitle,
+    required this.heroSubtitle,
     required this.form,
     required this.accountLink,
   });
 
-  final String heroTitleEnglish;
-  final String heroTitleUrdu;
-  final String heroSubtitleEnglish;
-  final String heroSubtitleUrdu;
+  final String heroTitle;
+  final String heroSubtitle;
   final Widget form;
   final Widget accountLink;
 
@@ -55,7 +49,8 @@ class AuthLayout extends StatelessWidget {
                 Text(
                   l10n.tagline,
                   textAlign: TextAlign.center,
-                  style: AppTypography.latin(
+                  style: AppTypography.localized(
+                    context,
                     size: 12.5,
                     weight: FontWeight.w700,
                     color: AppColors.primary,
@@ -63,12 +58,7 @@ class AuthLayout extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.lg),
-                AuthHero(
-                  titleEnglish: heroTitleEnglish,
-                  titleUrdu: heroTitleUrdu,
-                  subtitleEnglish: heroSubtitleEnglish,
-                  subtitleUrdu: heroSubtitleUrdu,
-                ),
+                AuthHero(title: heroTitle, subtitle: heroSubtitle),
                 const SizedBox(height: AppSpacing.md),
                 Container(
                   padding: const EdgeInsets.all(AppSpacing.lg),
@@ -88,8 +78,6 @@ class AuthLayout extends StatelessWidget {
                 const SizedBox(height: AppSpacing.xl),
                 Center(child: accountLink),
                 const SizedBox(height: AppSpacing.xl),
-                const Center(child: LanguageToggle()),
-                const SizedBox(height: AppSpacing.xl),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -103,7 +91,8 @@ class AuthLayout extends StatelessWidget {
                       child: Text(
                         l10n.trustedBy,
                         textAlign: TextAlign.center,
-                        style: AppTypography.latin(
+                        style: AppTypography.localized(
+                          context,
                           size: 13,
                           weight: FontWeight.w600,
                           color: AppColors.trusted,

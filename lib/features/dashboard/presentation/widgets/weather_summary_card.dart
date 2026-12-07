@@ -3,9 +3,10 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/models/dashboard_summary.dart';
 
-/// Weather preview card on Home Dashboard (page 3).
+/// Weather preview card on Home Dashboard (page 3) in the active language.
 class WeatherSummaryCard extends StatelessWidget {
   const WeatherSummaryCard({
     super.key,
@@ -18,6 +19,8 @@ class WeatherSummaryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
@@ -52,40 +55,19 @@ class WeatherSummaryCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: AlignmentDirectional.centerStart,
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.baseline,
-                    textBaseline: TextBaseline.alphabetic,
-                    children: [
-                      Text(
-                        '${summary.temperatureCelsius}°C',
-                        style: AppTypography.latin(
-                          size: 22,
-                          weight: FontWeight.w800,
-                        ),
-                      ),
-                      const SizedBox(width: 6),
-                      Text(
-                        summary.weatherEnglish,
-                        style: AppTypography.latin(
-                          size: 13.5,
-                          weight: FontWeight.w600,
-                          color: AppColors.textSecondary,
-                        ),
-                      ),
-                    ],
-                  ),
+                Text(
+                  '${summary.temperatureCelsius}°C',
+                  textDirection: TextDirection.ltr,
+                  style: AppTypography.latin(size: 22, weight: FontWeight.w800),
                 ),
                 Text(
-                  'نمی ${summary.humidityPercent}% • ${summary.weatherUrdu}',
-                  textDirection: TextDirection.rtl,
-                  style: AppTypography.urdu(
+                  l10n.weatherHumidityCondition,
+                  style: AppTypography.localized(
+                    context,
                     size: 12.5,
                     weight: FontWeight.w500,
                     color: AppColors.textSecondary,
-                    height: 1.5,
+                    height: 1.4,
                   ),
                 ),
               ],
@@ -114,21 +96,23 @@ class WeatherSummaryCard extends StatelessWidget {
                     const SizedBox(width: 3),
                     Text(
                       district,
-                      style: AppTypography.latin(
+                      style: AppTypography.localized(
+                        context,
                         size: 12.5,
                         weight: FontWeight.w700,
+                        height: 1.4,
                       ),
                     ),
                   ],
                 ),
                 Text(
-                  summary.regionUrdu,
-                  textDirection: TextDirection.rtl,
-                  style: AppTypography.urdu(
+                  l10n.weatherRegion,
+                  style: AppTypography.localized(
+                    context,
                     size: 11.5,
                     weight: FontWeight.w500,
                     color: AppColors.textSecondary,
-                    height: 1.5,
+                    height: 1.4,
                   ),
                 ),
               ],

@@ -7,25 +7,31 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-Future<void> _pumpApp(WidgetTester tester) async {
+Future<void> _pumpApp(
+  WidgetTester tester, {
+  LocaleController? localeController,
+}) async {
   tester.view.physicalSize = const Size(1170, 2532);
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
-  await tester.pumpWidget(const AgronexApp(initialRoute: AppRoutes.login));
+  await tester.pumpWidget(
+    AgronexApp(
+      initialRoute: AppRoutes.login,
+      localeController: localeController,
+    ),
+  );
   await tester.pumpAndSettle();
 }
 
 void main() {
-  testWidgets('Login shows the reference elements', (tester) async {
+  testWidgets('Login shows single-language English elements', (tester) async {
     await _pumpApp(tester);
 
     expect(find.text('Phone Number'), findsOneWidget);
-    expect(find.text('موبائل نمبر'), findsOneWidget);
+    expect(find.text('موبائل نمبر'), findsNothing);
     expect(find.text('Password'), findsOneWidget);
     expect(find.text('Login'), findsOneWidget);
     expect(find.text("Don't have an account?"), findsOneWidget);
-    expect(find.text('English'), findsOneWidget);
-    expect(find.text('اردو'), findsOneWidget);
     expect(find.text('Trusted by 10,000+ Pakistani Farmers'), findsOneWidget);
   });
 
@@ -55,16 +61,17 @@ void main() {
     expect(passwordField().obscureText, isFalse);
   });
 
-  testWidgets('Switching to Urdu uses right-to-left and Urdu errors', (
+  testWidgets('Urdu locale uses right-to-left and Urdu-only errors', (
     tester,
   ) async {
-    await _pumpApp(tester);
-
-    await tester.tap(find.text('اردو'));
-    await tester.pumpAndSettle();
+    final controller = LocaleController(const Locale('ur'));
+    addTearDown(controller.dispose);
+    await _pumpApp(tester, localeController: controller);
 
     final direction = Directionality.of(tester.element(find.byType(Scaffold)));
     expect(direction, TextDirection.rtl);
+    expect(find.text('Phone Number'), findsNothing);
+    expect(find.text('موبائل نمبر'), findsOneWidget);
 
     await tester.tap(find.text('لاگ ان'));
     await tester.pumpAndSettle();

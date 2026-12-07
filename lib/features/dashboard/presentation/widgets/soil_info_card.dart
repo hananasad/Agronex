@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_typography.dart';
-import '../../../../l10n/bilingual.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/models/dashboard_summary.dart';
 
 /// Soil Information card with Healthy badge and 4-column pH/N/P/K grid (page 3).
@@ -14,8 +14,7 @@ class SoilInfoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final en = Bilingual.en;
-    final ur = Bilingual.ur;
+    final l10n = AppLocalizations.of(context);
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
@@ -51,27 +50,14 @@ class SoilInfoCard extends StatelessWidget {
               ),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      en.soilInformationTitle,
-                      style: AppTypography.latin(
-                        size: 15,
-                        weight: FontWeight.w800,
-                      ),
-                    ),
-                    Text(
-                      ur.soilInformationTitle,
-                      textDirection: TextDirection.rtl,
-                      style: AppTypography.urdu(
-                        size: 12,
-                        weight: FontWeight.w500,
-                        color: AppColors.textSecondary,
-                        height: 1.5,
-                      ),
-                    ),
-                  ],
+                child: Text(
+                  l10n.soilInformationTitle,
+                  style: AppTypography.localized(
+                    context,
+                    size: 15,
+                    weight: FontWeight.w800,
+                    height: 1.4,
+                  ),
                 ),
               ),
               Container(
@@ -93,11 +79,13 @@ class SoilInfoCard extends StatelessWidget {
                     ),
                     const SizedBox(width: 4),
                     Text(
-                      '${en.soilStatusHealthy} ${ur.soilStatusHealthy}',
-                      style: AppTypography.latin(
+                      l10n.soilStatusHealthy,
+                      style: AppTypography.localized(
+                        context,
                         size: 11.5,
                         weight: FontWeight.w700,
                         color: AppColors.primaryDark,
+                        height: 1.3,
                       ),
                     ),
                   ],
@@ -110,16 +98,16 @@ class SoilInfoCard extends StatelessWidget {
             children: [
               Expanded(
                 child: _MetricTile(
-                  label: en.soilPhLabel,
+                  label: l10n.soilPhLabel,
                   value: summary.ph.toStringAsFixed(1),
-                  unit: ur.soilPhStatusOptimal,
+                  unit: l10n.soilPhStatusOptimal,
                   unitColor: AppColors.primary,
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: _MetricTile(
-                  label: 'N (${ur.soilNitrogenLabel})',
+                  label: l10n.soilNitrogenLabel,
                   value: '${summary.nitrogenPpm}',
                   unit: 'ppm',
                 ),
@@ -127,7 +115,7 @@ class SoilInfoCard extends StatelessWidget {
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: _MetricTile(
-                  label: 'P (${ur.soilPhosphorusLabel})',
+                  label: l10n.soilPhosphorusLabel,
                   value: '${summary.phosphorusPpm}',
                   unit: 'ppm',
                 ),
@@ -135,7 +123,7 @@ class SoilInfoCard extends StatelessWidget {
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: _MetricTile(
-                  label: 'K (${ur.soilPotassiumLabel})',
+                  label: l10n.soilPotassiumLabel,
                   value: '${summary.potassiumPpm}',
                   unit: 'ppm',
                 ),
@@ -179,15 +167,18 @@ class _MetricTile extends StatelessWidget {
             textAlign: TextAlign.center,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: AppTypography.latin(
+            style: AppTypography.localized(
+              context,
               size: 11,
               weight: FontWeight.w600,
               color: AppColors.textSecondary,
+              height: 1.4,
             ),
           ),
           const SizedBox(height: 4),
           Text(
             value,
+            textDirection: TextDirection.ltr,
             style: AppTypography.latin(size: 17, weight: FontWeight.w800),
           ),
           Text(
@@ -195,10 +186,12 @@ class _MetricTile extends StatelessWidget {
             textAlign: TextAlign.center,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: AppTypography.latin(
+            style: AppTypography.localized(
+              context,
               size: 11,
               weight: FontWeight.w600,
               color: unitColor,
+              height: 1.4,
             ),
           ),
         ],

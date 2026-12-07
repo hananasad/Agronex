@@ -8,19 +8,14 @@ import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../../l10n/bilingual.dart';
 import '../../../../shared/widgets/buttons/bilingual_primary_button.dart';
-import '../../../../shared/widgets/inputs/language_toggle.dart';
 import '../../../../shared/widgets/layout/agronex_top_bar.dart';
 import '../../../auth/presentation/widgets/field_error_text.dart';
 import '../../data/models/farm_profile.dart';
 import '../widgets/farm_banner_card.dart';
 import '../widgets/farm_input_card.dart';
 
-/// Farm Setup screen (UI reference page 2).
-///
-/// Can be used standalone (initial onboarding route) or embedded inside the
-/// bottom-navigation shell's Farm tab.
+/// Farm Setup screen (UI reference page 2) in the active language.
 class FarmSetupScreen extends StatefulWidget {
   const FarmSetupScreen({super.key, this.embeddedInShell = false});
 
@@ -92,11 +87,17 @@ class _FarmSetupScreenState extends State<FarmSetupScreen> {
     Navigator.of(context).pushReplacementNamed(AppRoutes.home);
   }
 
+  String _localizedUnit(AppLocalizations l10n, String unit) {
+    return switch (unit) {
+      'Kanals' => l10n.areaUnitKanals,
+      'Hectares' => l10n.areaUnitHectares,
+      _ => l10n.areaUnitAcres,
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final en = Bilingual.en;
-    final ur = Bilingual.ur;
 
     final body = SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(
@@ -111,6 +112,8 @@ class _FarmSetupScreenState extends State<FarmSetupScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _HeaderRow(
+              title: l10n.farmSetupTitle,
+              subtitle: l10n.farmSetupSubtitle,
               showBack:
                   !widget.embeddedInShell && Navigator.of(context).canPop(),
             ),
@@ -123,8 +126,7 @@ class _FarmSetupScreenState extends State<FarmSetupScreen> {
             const SizedBox(height: AppSpacing.md),
             FarmInputCard(
               icon: Icons.home_work_outlined,
-              labelEnglish: en.farmNameLabel,
-              labelUrdu: ur.farmNameLabel,
+              label: l10n.farmNameLabel,
               controller: _farmNameController,
               hint: l10n.farmNameHint,
               validator: (v) => fieldErrorText(
@@ -135,8 +137,7 @@ class _FarmSetupScreenState extends State<FarmSetupScreen> {
             const SizedBox(height: AppSpacing.md),
             FarmInputCard(
               icon: Icons.location_on_outlined,
-              labelEnglish: en.villageLabel,
-              labelUrdu: ur.villageLabel,
+              label: l10n.villageLabel,
               controller: _villageController,
               hint: l10n.villageHint,
               validator: (v) => fieldErrorText(
@@ -147,8 +148,7 @@ class _FarmSetupScreenState extends State<FarmSetupScreen> {
             const SizedBox(height: AppSpacing.md),
             FarmInputCard(
               icon: Icons.explore_outlined,
-              labelEnglish: en.districtLabel,
-              labelUrdu: ur.districtLabel,
+              label: l10n.districtLabel,
               controller: _districtController,
               hint: l10n.districtHint,
               trailing: const Icon(
@@ -164,8 +164,7 @@ class _FarmSetupScreenState extends State<FarmSetupScreen> {
             const SizedBox(height: AppSpacing.md),
             FarmInputCard(
               icon: Icons.square_foot_outlined,
-              labelEnglish: en.farmAreaLabel,
-              labelUrdu: ur.farmAreaLabel,
+              label: l10n.farmAreaLabel,
               controller: _areaController,
               hint: l10n.farmAreaHint,
               keyboardType: const TextInputType.numberWithOptions(
@@ -183,13 +182,20 @@ class _FarmSetupScreenState extends State<FarmSetupScreen> {
                     Icons.keyboard_arrow_down_rounded,
                     color: AppColors.textSecondary,
                   ),
-                  style: AppTypography.latin(
+                  style: AppTypography.localized(
+                    context,
                     size: 14,
                     weight: FontWeight.w600,
                     color: AppColors.textPrimary,
+                    height: 1.4,
                   ),
                   items: _units
-                      .map((u) => DropdownMenuItem(value: u, child: Text(u)))
+                      .map(
+                        (u) => DropdownMenuItem(
+                          value: u,
+                          child: Text(_localizedUnit(l10n, u)),
+                        ),
+                      )
                       .toList(),
                   onChanged: (value) {
                     if (value != null) setState(() => _areaUnit = value);
@@ -198,12 +204,9 @@ class _FarmSetupScreenState extends State<FarmSetupScreen> {
               ),
               validator: (v) => fieldErrorText(l10n, Validators.farmArea(v)),
             ),
-            const SizedBox(height: AppSpacing.md),
-            _PreferredLanguageCard(),
             const SizedBox(height: AppSpacing.lg),
             BilingualPrimaryButton(
-              english: en.continueAction,
-              urdu: ur.continueAction,
+              label: l10n.continueAction,
               onPressed: _submit,
             ),
             const SizedBox(height: AppSpacing.md),
@@ -220,7 +223,8 @@ class _FarmSetupScreenState extends State<FarmSetupScreen> {
                   child: Text(
                     l10n.offlineSecurityNote,
                     textAlign: TextAlign.center,
-                    style: AppTypography.latin(
+                    style: AppTypography.localized(
+                      context,
                       size: 12,
                       weight: FontWeight.w500,
                       color: AppColors.textSecondary,
@@ -253,15 +257,18 @@ class _FarmSetupScreenState extends State<FarmSetupScreen> {
 }
 
 class _HeaderRow extends StatelessWidget {
-  const _HeaderRow({required this.showBack});
+  const _HeaderRow({
+    required this.title,
+    required this.subtitle,
+    required this.showBack,
+  });
 
+  final String title;
+  final String subtitle;
   final bool showBack;
 
   @override
   Widget build(BuildContext context) {
-    final en = Bilingual.en;
-    final ur = Bilingual.ur;
-
     return Row(
       children: [
         if (showBack)
@@ -283,45 +290,26 @@ class _HeaderRow extends StatelessWidget {
         Expanded(
           child: Column(
             children: [
-              Directionality(
-                textDirection: TextDirection.ltr,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Flexible(
-                      child: Text(
-                        en.farmSetupTitle,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTypography.latin(
-                          size: 19,
-                          weight: FontWeight.w800,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Flexible(
-                      child: Text(
-                        ur.farmSetupTitle,
-                        textDirection: TextDirection.rtl,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTypography.urdu(
-                          size: 16,
-                          weight: FontWeight.w600,
-                          color: AppColors.primaryDark,
-                          height: 1.5,
-                        ),
-                      ),
-                    ),
-                  ],
+              Text(
+                title,
+                textAlign: TextAlign.center,
+                overflow: TextOverflow.ellipsis,
+                style: AppTypography.localized(
+                  context,
+                  size: 19,
+                  weight: FontWeight.w800,
+                  height: 1.4,
                 ),
               ),
               Text(
-                '${en.farmSetupSubtitle} • ${ur.farmSetupSubtitle}',
+                subtitle,
                 textAlign: TextAlign.center,
-                style: AppTypography.latin(
-                  size: 11.5,
+                style: AppTypography.localized(
+                  context,
+                  size: 12,
                   weight: FontWeight.w500,
                   color: AppColors.textSecondary,
+                  height: 1.4,
                 ),
               ),
             ],
@@ -342,78 +330,6 @@ class _HeaderRow extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _PreferredLanguageCard extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    final en = Bilingual.en;
-    final ur = Bilingual.ur;
-
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.md),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.card),
-        border: Border.all(color: AppColors.cardBorder),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x0D000000),
-            blurRadius: 12,
-            offset: Offset(0, 3),
-          ),
-        ],
-      ),
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Flexible(
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(
-                      Icons.translate,
-                      size: 18,
-                      color: AppColors.primaryDark,
-                    ),
-                    const SizedBox(width: 6),
-                    Flexible(
-                      child: Text(
-                        en.preferredLanguage,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTypography.latin(
-                          size: 14,
-                          weight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: AppSpacing.sm),
-              Flexible(
-                child: Text(
-                  ur.preferredLanguage,
-                  textDirection: TextDirection.rtl,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTypography.urdu(
-                    size: 14,
-                    weight: FontWeight.w600,
-                    color: AppColors.primary,
-                    height: 1.5,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.md),
-          const Center(child: LanguageToggle()),
-        ],
-      ),
     );
   }
 }

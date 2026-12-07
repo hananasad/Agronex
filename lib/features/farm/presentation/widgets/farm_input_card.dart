@@ -5,14 +5,12 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_typography.dart';
 
-/// White rounded card used for Farm Name, Village, District, and Farm Area
-/// on Farm Setup (page 2).
+/// White rounded card used for Farm Name, Village, District, and Farm Area.
 class FarmInputCard extends StatelessWidget {
   const FarmInputCard({
     super.key,
     required this.icon,
-    required this.labelEnglish,
-    required this.labelUrdu,
+    required this.label,
     required this.controller,
     required this.hint,
     this.validator,
@@ -23,8 +21,7 @@ class FarmInputCard extends StatelessWidget {
   });
 
   final IconData icon;
-  final String labelEnglish;
-  final String labelUrdu;
+  final String label;
   final TextEditingController controller;
   final String hint;
   final FormFieldValidator<String>? validator;
@@ -69,34 +66,16 @@ class FarmInputCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Flexible(
-                      child: Text(
-                        labelEnglish,
-                        style: AppTypography.latin(
-                          size: 11.5,
-                          weight: FontWeight.w700,
-                          color: AppColors.textSecondary,
-                          letterSpacing: 0.6,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Flexible(
-                      child: Text(
-                        labelUrdu,
-                        textDirection: TextDirection.rtl,
-                        style: AppTypography.urdu(
-                          size: 12.5,
-                          weight: FontWeight.w500,
-                          color: AppColors.textSecondary,
-                          height: 1.4,
-                        ),
-                      ),
-                    ),
-                  ],
+                Text(
+                  label,
+                  style: AppTypography.localized(
+                    context,
+                    size: 11.5,
+                    weight: FontWeight.w700,
+                    color: AppColors.textSecondary,
+                    letterSpacing: 0.6,
+                    height: 1.4,
+                  ),
                 ),
                 Row(
                   children: [
@@ -107,17 +86,21 @@ class FarmInputCard extends StatelessWidget {
                         keyboardType: keyboardType,
                         textInputAction: textInputAction,
                         inputFormatters: inputFormatters,
-                        style: AppTypography.latin(
+                        style: AppTypography.localized(
+                          context,
                           size: 16,
                           weight: FontWeight.w700,
                           color: AppColors.textPrimary,
+                          height: 1.4,
                         ),
                         decoration: InputDecoration(
                           hintText: hint,
-                          hintStyle: AppTypography.latin(
+                          hintStyle: AppTypography.localized(
+                            context,
                             size: 15,
                             weight: FontWeight.w500,
                             color: AppColors.textHint,
+                            height: 1.4,
                           ),
                           isDense: true,
                           contentPadding: const EdgeInsets.only(
@@ -125,10 +108,12 @@ class FarmInputCard extends StatelessWidget {
                             bottom: 2,
                           ),
                           border: InputBorder.none,
-                          errorStyle: AppTypography.latin(
+                          errorStyle: AppTypography.localized(
+                            context,
                             size: 12,
                             weight: FontWeight.w500,
                             color: AppColors.error,
+                            height: 1.4,
                           ),
                         ),
                       ),

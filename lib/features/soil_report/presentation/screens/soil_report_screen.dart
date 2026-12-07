@@ -4,7 +4,6 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../../l10n/bilingual.dart';
 import '../../../../shared/widgets/buttons/bilingual_primary_button.dart';
 import '../../../../shared/widgets/layout/agronex_top_bar.dart';
 import '../../../history/data/repositories/soil_history_memory_store.dart';
@@ -14,10 +13,7 @@ import '../widgets/measured_parameters_grid.dart';
 import '../widgets/recommendations_card.dart';
 import '../widgets/soil_condition_card.dart';
 
-/// Soil Report screen (UI reference page 5).
-///
-/// Displays the submitted soil parameters, honest preview status, pending
-/// Phase 7 crop suitability notice, sample guidance, and Save Report action.
+/// Soil Report screen (UI reference page 5) in the active language.
 class SoilReportScreen extends StatefulWidget {
   const SoilReportScreen({super.key, this.record});
 
@@ -49,8 +45,6 @@ class _SoilReportScreenState extends State<SoilReportScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final en = Bilingual.en;
-    final ur = Bilingual.ur;
     final isSaved = SoilHistoryMemoryStore.contains(_record.id);
     final sourceLabel = _record.source == SoilDataSource.manualLab
         ? l10n.manualLabSource
@@ -83,8 +77,7 @@ class _SoilReportScreenState extends State<SoilReportScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     _ReportHeaderRow(
-                      urduTitle: ur.soilReportTitle,
-                      englishTitle: en.soilReportTitle,
+                      title: l10n.soilReportTitle,
                       isSaved: isSaved,
                     ),
                     const SizedBox(height: AppSpacing.md),
@@ -97,8 +90,7 @@ class _SoilReportScreenState extends State<SoilReportScreen> {
                     const RecommendationsCard(),
                     const SizedBox(height: AppSpacing.lg),
                     BilingualPrimaryButton(
-                      english: en.saveReportAction,
-                      urdu: ur.saveReportAction,
+                      label: l10n.saveReportAction,
                       onPressed: isSaved ? null : _saveReport,
                     ),
                   ],
@@ -113,14 +105,9 @@ class _SoilReportScreenState extends State<SoilReportScreen> {
 }
 
 class _ReportHeaderRow extends StatelessWidget {
-  const _ReportHeaderRow({
-    required this.urduTitle,
-    required this.englishTitle,
-    required this.isSaved,
-  });
+  const _ReportHeaderRow({required this.title, required this.isSaved});
 
-  final String urduTitle;
-  final String englishTitle;
+  final String title;
   final bool isSaved;
 
   @override
@@ -140,23 +127,15 @@ class _ReportHeaderRow extends StatelessWidget {
           ),
         ),
         Expanded(
-          child: Column(
-            children: [
-              Text(
-                englishTitle,
-                style: AppTypography.latin(size: 16, weight: FontWeight.w800),
-              ),
-              Text(
-                urduTitle,
-                textDirection: TextDirection.rtl,
-                style: AppTypography.urdu(
-                  size: 14,
-                  weight: FontWeight.w600,
-                  color: AppColors.primaryDark,
-                  height: 1.4,
-                ),
-              ),
-            ],
+          child: Text(
+            title,
+            textAlign: TextAlign.center,
+            style: AppTypography.localized(
+              context,
+              size: 17,
+              weight: FontWeight.w800,
+              height: 1.4,
+            ),
           ),
         ),
         Container(

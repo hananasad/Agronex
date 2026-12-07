@@ -5,20 +5,11 @@ import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_typography.dart';
 
 /// Rounded farmer photo with the welcome text on top, as in the reference.
-/// Heights and text positions follow the 390 dp wide reference screen.
 class AuthHero extends StatelessWidget {
-  const AuthHero({
-    super.key,
-    required this.titleEnglish,
-    required this.titleUrdu,
-    required this.subtitleEnglish,
-    required this.subtitleUrdu,
-  });
+  const AuthHero({super.key, required this.title, required this.subtitle});
 
-  final String titleEnglish;
-  final String titleUrdu;
-  final String subtitleEnglish;
-  final String subtitleUrdu;
+  final String title;
+  final String subtitle;
 
   @override
   Widget build(BuildContext context) {
@@ -51,69 +42,36 @@ class AuthHero extends StatelessWidget {
                 ),
               ),
             ),
-            // Left/right here are physical, so the reference layout is kept
-            // even when the app is shown in Urdu.
-            Positioned(
-              left: 20,
-              right: 20,
-              bottom: 22,
-              child: Directionality(
-                textDirection: TextDirection.ltr,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      titleEnglish,
-                      style: AppTypography.latin(
-                        size: 24,
-                        weight: FontWeight.w800,
-                        color: Colors.white,
-                      ).copyWith(shadows: const [shadow]),
-                    ),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: Text(
-                        titleUrdu,
-                        textDirection: TextDirection.rtl,
-                        style: AppTypography.urdu(
-                          size: 20,
-                          weight: FontWeight.w600,
-                          color: AppColors.onHeroAccent,
-                          height: 1.7,
-                        ).copyWith(shadows: const [shadow]),
-                      ),
-                    ),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Flexible(
-                          child: Text(
-                            subtitleEnglish,
-                            style: AppTypography.latin(
-                              size: 15,
-                              weight: FontWeight.w500,
-                              color: Colors.white,
-                            ).copyWith(shadows: const [shadow]),
-                          ),
-                        ),
-                        const SizedBox(width: AppSpacing.sm),
-                        Expanded(
-                          child: Text(
-                            subtitleUrdu,
-                            textAlign: TextAlign.end,
-                            textDirection: TextDirection.rtl,
-                            style: AppTypography.urdu(
-                              size: 16,
-                              weight: FontWeight.w600,
-                              color: Colors.white,
-                              height: 1.7,
-                            ).copyWith(shadows: const [shadow]),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+            Positioned.directional(
+              textDirection: Directionality.of(context),
+              start: 20,
+              end: 20,
+              bottom: 24,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: AppTypography.localized(
+                      context,
+                      size: 24,
+                      weight: FontWeight.w800,
+                      color: Colors.white,
+                      height: 1.4,
+                    ).copyWith(shadows: const [shadow]),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    subtitle,
+                    style: AppTypography.localized(
+                      context,
+                      size: 15,
+                      weight: FontWeight.w600,
+                      color: AppColors.onHeroAccent,
+                      height: 1.4,
+                    ).copyWith(shadows: const [shadow]),
+                  ),
+                ],
               ),
             ),
           ],

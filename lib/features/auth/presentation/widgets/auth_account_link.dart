@@ -4,28 +4,21 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_typography.dart';
 
-/// Link under the form: "Question?  Action / اردو" (Sign Up or Login).
+/// Link under the form (Sign Up or Login) in the active language.
 class AuthAccountLink extends StatelessWidget {
   const AuthAccountLink({
     super.key,
     required this.question,
-    required this.actionEnglish,
-    required this.actionUrdu,
+    required this.actionLabel,
     required this.onTap,
   });
 
   final String question;
-  final String actionEnglish;
-  final String actionUrdu;
+  final String actionLabel;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final linkStyle = AppTypography.latin(
-      size: 14,
-      weight: FontWeight.w700,
-      color: AppColors.primary,
-    );
     return Wrap(
       alignment: WrapAlignment.center,
       crossAxisAlignment: WrapCrossAlignment.center,
@@ -33,7 +26,8 @@ class AuthAccountLink extends StatelessWidget {
       children: [
         Text(
           question,
-          style: AppTypography.latin(
+          style: AppTypography.localized(
+            context,
             size: 14,
             weight: FontWeight.w500,
             color: AppColors.textSecondary,
@@ -47,28 +41,14 @@ class AuthAccountLink extends StatelessWidget {
               horizontal: AppSpacing.xs,
               vertical: AppSpacing.sm,
             ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(actionEnglish, style: linkStyle),
-                Text(
-                  ' / ',
-                  style: AppTypography.latin(
-                    size: 14,
-                    color: AppColors.textHint,
-                  ),
-                ),
-                Text(
-                  actionUrdu,
-                  textDirection: TextDirection.rtl,
-                  style: AppTypography.urdu(
-                    size: 14,
-                    weight: FontWeight.w700,
-                    color: AppColors.primary,
-                    height: 1.6,
-                  ),
-                ),
-              ],
+            child: Text(
+              actionLabel,
+              style: AppTypography.localized(
+                context,
+                size: 14,
+                weight: FontWeight.w700,
+                color: AppColors.primary,
+              ),
             ),
           ),
         ),

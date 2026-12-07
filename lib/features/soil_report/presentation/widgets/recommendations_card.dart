@@ -3,18 +3,15 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_typography.dart';
-import '../../../../l10n/bilingual.dart';
+import '../../../../l10n/app_localizations.dart';
 
-/// Recommendations card on Soil Report (page 5).
-///
-/// Clearly labelled as general sample guidance, not personalized AI/lab advice.
+/// Recommendations card on Soil Report (page 5) in the active language.
 class RecommendationsCard extends StatelessWidget {
   const RecommendationsCard({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final en = Bilingual.en;
-    final ur = Bilingual.ur;
+    final l10n = AppLocalizations.of(context);
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
@@ -43,32 +40,21 @@ class RecommendationsCard extends StatelessWidget {
               const SizedBox(width: AppSpacing.xs),
               Expanded(
                 child: Text(
-                  '${en.recommendationsTitle} • ${en.sampleGuidanceBadge}',
-                  style: AppTypography.latin(size: 15, weight: FontWeight.w800),
-                ),
-              ),
-              Text(
-                ur.recommendationsTitle,
-                textDirection: TextDirection.rtl,
-                style: AppTypography.urdu(
-                  size: 14,
-                  weight: FontWeight.w600,
-                  color: AppColors.textSecondary,
-                  height: 1.5,
+                  '${l10n.recommendationsTitle} • ${l10n.sampleGuidanceBadge}',
+                  style: AppTypography.localized(
+                    context,
+                    size: 15,
+                    weight: FontWeight.w800,
+                    height: 1.4,
+                  ),
                 ),
               ),
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          _GuidanceTile(
-            english: en.sampleRecommendationMoisture,
-            urdu: ur.sampleRecommendationMoisture,
-          ),
+          _GuidanceTile(text: l10n.sampleRecommendationMoisture),
           const SizedBox(height: AppSpacing.sm),
-          _GuidanceTile(
-            english: en.sampleRecommendationCompost,
-            urdu: ur.sampleRecommendationCompost,
-          ),
+          _GuidanceTile(text: l10n.sampleRecommendationCompost),
         ],
       ),
     );
@@ -76,10 +62,9 @@ class RecommendationsCard extends StatelessWidget {
 }
 
 class _GuidanceTile extends StatelessWidget {
-  const _GuidanceTile({required this.english, required this.urdu});
+  const _GuidanceTile({required this.text});
 
-  final String english;
-  final String urdu;
+  final String text;
 
   @override
   Widget build(BuildContext context) {
@@ -107,27 +92,14 @@ class _GuidanceTile extends StatelessWidget {
           ),
           const SizedBox(width: AppSpacing.md),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  english,
-                  style: AppTypography.latin(
-                    size: 13.5,
-                    weight: FontWeight.w600,
-                  ),
-                ),
-                Text(
-                  urdu,
-                  textDirection: TextDirection.rtl,
-                  style: AppTypography.urdu(
-                    size: 13,
-                    weight: FontWeight.w500,
-                    color: AppColors.textSecondary,
-                    height: 1.5,
-                  ),
-                ),
-              ],
+            child: Text(
+              text,
+              style: AppTypography.localized(
+                context,
+                size: 13.5,
+                weight: FontWeight.w600,
+                height: 1.5,
+              ),
             ),
           ),
         ],

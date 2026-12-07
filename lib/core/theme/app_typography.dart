@@ -1,4 +1,4 @@
-import 'package:flutter/painting.dart';
+import 'package:flutter/widgets.dart';
 
 import 'app_colors.dart';
 
@@ -43,5 +43,26 @@ abstract final class AppTypography {
       color: color,
       height: height,
     );
+  }
+
+  /// Picks Latin or Urdu typography based on the active [Localizations] locale.
+  static TextStyle localized(
+    BuildContext context, {
+    double size = 14,
+    FontWeight weight = FontWeight.w500,
+    Color color = AppColors.textPrimary,
+    double? letterSpacing,
+    double? height,
+  }) {
+    final isUrdu = Localizations.localeOf(context).languageCode == 'ur';
+    return isUrdu
+        ? urdu(size: size, weight: weight, color: color, height: height ?? 1.7)
+        : latin(
+            size: size,
+            weight: weight,
+            color: color,
+            letterSpacing: letterSpacing,
+            height: height,
+          );
   }
 }

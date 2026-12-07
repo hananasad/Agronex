@@ -4,7 +4,10 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import '../core/constants/app_routes.dart';
 import '../core/theme/app_theme.dart';
 import '../features/auth/presentation/screens/login_screen.dart';
+import '../features/dashboard/presentation/screens/contact_us_screen.dart';
+import '../features/dashboard/presentation/screens/customer_feedback_screen.dart';
 import '../features/farm/presentation/screens/farm_setup_screen.dart';
+import '../features/onboarding/presentation/screens/language_selection_screen.dart';
 import '../features/onboarding/presentation/screens/onboarding_screen.dart';
 import '../features/soil_report/presentation/screens/soil_report_screen.dart';
 import '../features/soil_test/data/models/soil_test_record.dart';
@@ -19,7 +22,7 @@ import 'shell/main_shell.dart';
 /// `--dart-define=INITIAL_ROUTE=/farm-setup` (or `/home`) opens Phase 3 screens
 /// directly without altering the Login or Sign Up UI.
 class AgronexApp extends StatefulWidget {
-  const AgronexApp({super.key, this.initialRoute});
+  const AgronexApp({super.key, this.initialRoute, this.localeController});
 
   static const String _envInitialRoute = String.fromEnvironment(
     'INITIAL_ROUTE',
@@ -27,17 +30,21 @@ class AgronexApp extends StatefulWidget {
   );
 
   final String? initialRoute;
+  final LocaleController? localeController;
 
   @override
   State<AgronexApp> createState() => _AgronexAppState();
 }
 
 class _AgronexAppState extends State<AgronexApp> {
-  final LocaleController _localeController = LocaleController();
+  late final LocaleController _localeController =
+      widget.localeController ?? LocaleController();
 
   @override
   void dispose() {
-    _localeController.dispose();
+    if (widget.localeController == null) {
+      _localeController.dispose();
+    }
     super.dispose();
   }
 
@@ -69,6 +76,12 @@ class _AgronexAppState extends State<AgronexApp> {
                   settings: settings,
                   builder: (_) => const OnboardingScreen(),
                 ),
+                AppRoutes.languageSelection => MaterialPageRoute<void>(
+                  settings: settings,
+                  builder: (_) => LanguageSelectionScreen(
+                    isFromProfileMenu: settings.arguments == true,
+                  ),
+                ),
                 AppRoutes.login => MaterialPageRoute<void>(
                   settings: settings,
                   builder: (_) => const LoginScreen(),
@@ -97,9 +110,17 @@ class _AgronexAppState extends State<AgronexApp> {
                         : null,
                   ),
                 ),
+                AppRoutes.feedback => MaterialPageRoute<void>(
+                  settings: settings,
+                  builder: (_) => const CustomerFeedbackScreen(),
+                ),
+                AppRoutes.contactUs => MaterialPageRoute<void>(
+                  settings: settings,
+                  builder: (_) => const ContactUsScreen(),
+                ),
                 _ => MaterialPageRoute<void>(
                   settings: settings,
-                  builder: (_) => const LoginScreen(),
+                  builder: (_) => const OnboardingScreen(),
                 ),
               };
             },

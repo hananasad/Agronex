@@ -1,53 +1,21 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_dimens.dart';
 import '../../../core/theme/app_typography.dart';
 
-/// English text on one side and its Urdu translation on the other,
-/// as shown above every input in the UI reference.
+/// Single-language input label aligned with the active locale direction.
 class BilingualLabel extends StatelessWidget {
-  const BilingualLabel({
-    super.key,
-    required this.english,
-    required this.urdu,
-    this.englishStyle,
-    this.urduStyle,
-  });
+  const BilingualLabel({super.key, required this.text, this.style});
 
-  final String english;
-  final String urdu;
-  final TextStyle? englishStyle;
-  final TextStyle? urduStyle;
+  final String text;
+  final TextStyle? style;
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Flexible(
-          child: Text(
-            english,
-            style:
-                englishStyle ??
-                AppTypography.latin(size: 14, weight: FontWeight.w600),
-          ),
-        ),
-        const SizedBox(width: AppSpacing.sm),
-        Flexible(
-          child: Text(
-            urdu,
-            textDirection: TextDirection.rtl,
-            style:
-                urduStyle ??
-                AppTypography.urdu(
-                  size: 14,
-                  weight: FontWeight.w500,
-                  color: AppColors.textPrimary,
-                ),
-          ),
-        ),
-      ],
+    return Text(
+      text,
+      style:
+          style ??
+          AppTypography.localized(context, size: 14, weight: FontWeight.w600),
     );
   }
 }

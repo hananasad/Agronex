@@ -409,4 +409,75 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get skipAction => 'Skip';
+
+  @override
+  String get chooseLanguageTitle => 'Choose Your Language';
+
+  @override
+  String get chooseLanguageSubtitle =>
+      'Select your preferred language for Agronex';
+
+  @override
+  String get weatherHumidityCondition => 'Humidity 42% • Sunny';
+
+  @override
+  String get weatherRegion => 'Punjab, Pakistan';
+
+  @override
+  String get irrigationTimeText =>
+      'Best canal irrigation time tomorrow: 06:00 AM';
+
+  @override
+  String get soilParametersHumidity => 'Moisture';
+
+  @override
+  String get soilParametersTemperature => 'Temp';
+
+  @override
+  String get soilParametersEc => 'EC';
+
+  @override
+  String get profileMenuTitle => 'Account & Support';
+
+  @override
+  String get customerFeedbackTitle => 'Customer Feedback';
+
+  @override
+  String get feedbackSubtitle => 'Share your thoughts to help improve Agronex.';
+
+  @override
+  String get feedbackSubjectLabel => 'Subject';
+
+  @override
+  String get feedbackSubjectHint => 'e.g. Soil test suggestion';
+
+  @override
+  String get feedbackMessageLabel => 'Your Feedback';
+
+  @override
+  String get feedbackMessageHint => 'Write your feedback here...';
+
+  @override
+  String get submitFeedbackAction => 'Submit Feedback';
+
+  @override
+  String get feedbackSubmittedMessage =>
+      'Thank you! Your feedback has been saved locally.';
+
+  @override
+  String get errorFeedbackRequired =>
+      'Please enter both subject and feedback message.';
+
+  @override
+  String get contactUsTitle => 'Contact Us';
+
+  @override
+  String get contactUsSubtitle => 'Need help? Reach our support team at:';
+
+  @override
+  String get contactUsSampleNote =>
+      'Temporary sample support email (no live inbox yet).';
+
+  @override
+  String get changeLanguageTitle => 'Change Your Language';
 }

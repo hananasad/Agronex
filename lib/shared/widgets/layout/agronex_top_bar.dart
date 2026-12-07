@@ -3,23 +3,27 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_dimens.dart';
 import '../../../core/theme/app_typography.dart';
-import '../../../l10n/bilingual.dart';
+import '../../../l10n/app_localizations.dart';
 
-/// Shared top app bar for Farm Setup (page 2) and Home Dashboard (page 3).
+/// Shared top app bar for Farm Setup, Home Dashboard, and Soil Report.
+///
+/// Displays only the active language and exposes [onProfileTap] on the
+/// top-right avatar for the Dashboard profile menu.
 class AgronexTopBar extends StatelessWidget {
   const AgronexTopBar({
     super.key,
     required this.subtitle,
     this.onNotificationTap,
+    this.onProfileTap,
   });
 
   final String subtitle;
   final VoidCallback? onNotificationTap;
+  final VoidCallback? onProfileTap;
 
   @override
   Widget build(BuildContext context) {
-    final en = Bilingual.en;
-    final ur = Bilingual.ur;
+    final l10n = AppLocalizations.of(context);
 
     return Container(
       padding: const EdgeInsets.symmetric(
@@ -39,45 +43,28 @@ class AgronexTopBar extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Directionality(
-                  textDirection: TextDirection.ltr,
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          en.appName,
-                          style: AppTypography.latin(
-                            size: 18,
-                            weight: FontWeight.w800,
-                            color: AppColors.primaryDark,
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          ur.appName,
-                          textDirection: TextDirection.rtl,
-                          style: AppTypography.urdu(
-                            size: 16,
-                            weight: FontWeight.w600,
-                            color: AppColors.trusted,
-                            height: 1.4,
-                          ),
-                        ),
-                      ],
-                    ),
+                Text(
+                  l10n.appName,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypography.localized(
+                    context,
+                    size: 18,
+                    weight: FontWeight.w800,
+                    color: AppColors.primaryDark,
+                    height: 1.4,
                   ),
                 ),
                 Text(
                   subtitle,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTypography.latin(
+                  style: AppTypography.localized(
+                    context,
                     size: 12,
                     weight: FontWeight.w500,
                     color: AppColors.textSecondary,
+                    height: 1.4,
                   ),
                 ),
               ],
@@ -92,10 +79,18 @@ class AgronexTopBar extends StatelessWidget {
             ),
             tooltip: 'Notifications',
           ),
-          const CircleAvatar(
-            radius: 18,
-            backgroundColor: AppColors.softGreen,
-            backgroundImage: AssetImage('assets/images/login_hero.jpg'),
+          Semantics(
+            button: onProfileTap != null,
+            label: l10n.profileMenuTitle,
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: onProfileTap,
+              child: const CircleAvatar(
+                radius: 18,
+                backgroundColor: AppColors.softGreen,
+                backgroundImage: AssetImage('assets/images/login_hero.jpg'),
+              ),
+            ),
           ),
         ],
       ),

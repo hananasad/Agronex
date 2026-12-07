@@ -4,11 +4,9 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../../l10n/bilingual.dart';
 import '../../../soil_test/data/models/soil_test_record.dart';
 
-/// Measured Parameters grid on Soil Report (page 5) plus optional Moisture,
-/// Temperature, and EC values (shown as "Not measured" when absent).
+/// Measured Parameters grid on Soil Report (page 5) in the active language.
 class MeasuredParametersGrid extends StatelessWidget {
   const MeasuredParametersGrid({super.key, required this.record});
 
@@ -21,42 +19,25 @@ class MeasuredParametersGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final en = Bilingual.en;
-    final ur = Bilingual.ur;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Flexible(
-              child: Text(
-                en.measuredParametersTitle,
-                style: AppTypography.latin(size: 16, weight: FontWeight.w800),
-              ),
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            Flexible(
-              child: Text(
-                ur.measuredParametersTitle,
-                textDirection: TextDirection.rtl,
-                style: AppTypography.urdu(
-                  size: 14,
-                  weight: FontWeight.w500,
-                  color: AppColors.textSecondary,
-                  height: 1.5,
-                ),
-              ),
-            ),
-          ],
+        Text(
+          l10n.measuredParametersTitle,
+          style: AppTypography.localized(
+            context,
+            size: 16,
+            weight: FontWeight.w800,
+            height: 1.4,
+          ),
         ),
         const SizedBox(height: AppSpacing.sm),
         Row(
           children: [
             Expanded(
               child: _ParamTile(
-                label: 'pH',
+                label: l10n.soilPhLabel,
                 value: record.ph.toStringAsFixed(1),
                 unit: 'pH',
                 bgColor: AppColors.field,
@@ -65,7 +46,7 @@ class MeasuredParametersGrid extends StatelessWidget {
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: _ParamTile(
-                label: 'N',
+                label: l10n.soilNitrogenLabel,
                 value: _fmt(record.nitrogen),
                 unit: 'ppm',
                 bgColor: AppColors.softGreen,
@@ -75,7 +56,7 @@ class MeasuredParametersGrid extends StatelessWidget {
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: _ParamTile(
-                label: 'P',
+                label: l10n.soilPhosphorusLabel,
                 value: _fmt(record.phosphorus),
                 unit: 'ppm',
                 bgColor: AppColors.softAmber,
@@ -85,7 +66,7 @@ class MeasuredParametersGrid extends StatelessWidget {
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: _ParamTile(
-                label: 'K',
+                label: l10n.soilPotassiumLabel,
                 value: _fmt(record.potassium),
                 unit: 'ppm',
                 bgColor: AppColors.field,
@@ -98,7 +79,7 @@ class MeasuredParametersGrid extends StatelessWidget {
           children: [
             Expanded(
               child: _OptionalTile(
-                label: 'Moisture',
+                label: l10n.soilParametersHumidity,
                 value: record.moisture != null
                     ? '${_fmt(record.moisture!)}%'
                     : l10n.notMeasuredLabel,
@@ -107,7 +88,7 @@ class MeasuredParametersGrid extends StatelessWidget {
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: _OptionalTile(
-                label: 'Temp',
+                label: l10n.soilParametersTemperature,
                 value: record.temperature != null
                     ? '${_fmt(record.temperature!)}°C'
                     : l10n.notMeasuredLabel,
@@ -116,7 +97,7 @@ class MeasuredParametersGrid extends StatelessWidget {
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: _OptionalTile(
-                label: 'EC',
+                label: l10n.soilParametersEc,
                 value: record.ec != null
                     ? '${_fmt(record.ec!)} mS'
                     : l10n.notMeasuredLabel,
@@ -159,15 +140,20 @@ class _ParamTile extends StatelessWidget {
         children: [
           Text(
             label,
-            style: AppTypography.latin(
-              size: 12.5,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTypography.localized(
+              context,
+              size: 12,
               weight: FontWeight.w700,
               color: labelColor,
+              height: 1.4,
             ),
           ),
           const SizedBox(height: 4),
           Text(
             value,
+            textDirection: TextDirection.ltr,
             style: AppTypography.latin(size: 18, weight: FontWeight.w800),
           ),
           Text(
@@ -206,10 +192,14 @@ class _OptionalTile extends StatelessWidget {
         children: [
           Text(
             label,
-            style: AppTypography.latin(
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTypography.localized(
+              context,
               size: 11,
               weight: FontWeight.w600,
               color: AppColors.textSecondary,
+              height: 1.4,
             ),
           ),
           const SizedBox(height: 2),
@@ -218,10 +208,12 @@ class _OptionalTile extends StatelessWidget {
             textAlign: TextAlign.center,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: AppTypography.latin(
+            style: AppTypography.localized(
+              context,
               size: 12,
               weight: FontWeight.w700,
               color: AppColors.textPrimary,
+              height: 1.4,
             ),
           ),
         ],

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_typography.dart';
-import '../../../../l10n/bilingual.dart';
+import '../../../../l10n/app_localizations.dart';
 
 /// Three quick-action cards: Soil Test, Plant Scan, Ask AgriAI (page 3).
 class QuickActionsRow extends StatelessWidget {
@@ -20,8 +20,7 @@ class QuickActionsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final en = Bilingual.en;
-    final ur = Bilingual.ur;
+    final l10n = AppLocalizations.of(context);
 
     return Row(
       children: [
@@ -30,8 +29,7 @@ class QuickActionsRow extends StatelessWidget {
             icon: Icons.eco_rounded,
             iconBg: AppColors.softMint,
             iconColor: AppColors.primaryDark,
-            english: en.soilTestTitle,
-            urdu: ur.soilTestTitle,
+            label: l10n.soilTestTitle,
             onTap: onSoilTest,
           ),
         ),
@@ -41,8 +39,7 @@ class QuickActionsRow extends StatelessWidget {
             icon: Icons.qr_code_scanner_rounded,
             iconBg: AppColors.softMint,
             iconColor: AppColors.primaryDark,
-            english: en.plantScanTitle,
-            urdu: ur.plantScanTitle,
+            label: l10n.plantScanTitle,
             onTap: onPlantScan,
           ),
         ),
@@ -52,8 +49,7 @@ class QuickActionsRow extends StatelessWidget {
             icon: Icons.smart_toy_rounded,
             iconBg: AppColors.fieldIconBackground,
             iconColor: AppColors.primaryDark,
-            english: en.askAgriAiTitle,
-            urdu: ur.askAgriAiTitle,
+            label: l10n.askAgriAiTitle,
             onTap: onAskAi,
           ),
         ),
@@ -67,16 +63,14 @@ class _ActionTile extends StatelessWidget {
     required this.icon,
     required this.iconBg,
     required this.iconColor,
-    required this.english,
-    required this.urdu,
+    required this.label,
     required this.onTap,
   });
 
   final IconData icon;
   final Color iconBg;
   final Color iconColor;
-  final String english;
-  final String urdu;
+  final String label;
   final VoidCallback onTap;
 
   @override
@@ -110,23 +104,15 @@ class _ActionTile extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.sm),
               Text(
-                english,
+                label,
                 textAlign: TextAlign.center,
-                maxLines: 1,
+                maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: AppTypography.latin(size: 12.5, weight: FontWeight.w700),
-              ),
-              Text(
-                urdu,
-                textAlign: TextAlign.center,
-                textDirection: TextDirection.rtl,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTypography.urdu(
-                  size: 12,
-                  weight: FontWeight.w600,
-                  color: AppColors.primaryDark,
-                  height: 1.5,
+                style: AppTypography.localized(
+                  context,
+                  size: 12.5,
+                  weight: FontWeight.w700,
+                  height: 1.4,
                 ),
               ),
             ],

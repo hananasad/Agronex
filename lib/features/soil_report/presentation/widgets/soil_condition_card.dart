@@ -4,12 +4,8 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../../l10n/bilingual.dart';
 
-/// Soil Condition preview card on Soil Report (page 5).
-///
-/// Uses a clearly labelled preview status instead of inventing Healthy/Unhealthy
-/// classifications from arbitrary thresholds.
+/// Soil Condition preview card on Soil Report (page 5) in the active language.
 class SoilConditionCard extends StatelessWidget {
   const SoilConditionCard({super.key, required this.sourceLabel});
 
@@ -18,8 +14,6 @@ class SoilConditionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final en = Bilingual.en;
-    final ur = Bilingual.ur;
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
@@ -55,27 +49,14 @@ class SoilConditionCard extends StatelessWidget {
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      en.soilConditionTitle,
-                      style: AppTypography.latin(
-                        size: 16,
-                        weight: FontWeight.w800,
-                      ),
-                    ),
-                    Text(
-                      ur.soilConditionTitle,
-                      textDirection: TextDirection.rtl,
-                      style: AppTypography.urdu(
-                        size: 13,
-                        weight: FontWeight.w500,
-                        color: AppColors.textSecondary,
-                        height: 1.5,
-                      ),
-                    ),
-                  ],
+                child: Text(
+                  l10n.soilConditionTitle,
+                  style: AppTypography.localized(
+                    context,
+                    size: 16,
+                    weight: FontWeight.w800,
+                    height: 1.4,
+                  ),
                 ),
               ),
               Container(
@@ -87,27 +68,15 @@ class SoilConditionCard extends StatelessWidget {
                   color: AppColors.softAmber,
                   borderRadius: BorderRadius.circular(AppRadius.pill),
                 ),
-                child: Column(
-                  children: [
-                    Text(
-                      en.previewStatusBadge,
-                      style: AppTypography.latin(
-                        size: 11,
-                        weight: FontWeight.w800,
-                        color: AppColors.amberIcon,
-                      ),
-                    ),
-                    Text(
-                      ur.previewStatusBadge,
-                      textDirection: TextDirection.rtl,
-                      style: AppTypography.urdu(
-                        size: 10.5,
-                        weight: FontWeight.w600,
-                        color: AppColors.amberIcon,
-                        height: 1.3,
-                      ),
-                    ),
-                  ],
+                child: Text(
+                  l10n.previewStatusBadge,
+                  style: AppTypography.localized(
+                    context,
+                    size: 11,
+                    weight: FontWeight.w800,
+                    color: AppColors.amberIcon,
+                    height: 1.3,
+                  ),
                 ),
               ),
             ],
@@ -115,10 +84,12 @@ class SoilConditionCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.sm),
           Text(
             '$sourceLabel • ${l10n.previewStatusNote}',
-            style: AppTypography.latin(
+            style: AppTypography.localized(
+              context,
               size: 12,
               weight: FontWeight.w500,
               color: AppColors.textSecondary,
+              height: 1.5,
             ),
           ),
         ],

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_typography.dart';
-import '../../../../l10n/bilingual.dart';
+import '../../../../l10n/app_localizations.dart';
 
 /// Crop recommendation preview card on Home Dashboard (page 3).
 class RecommendationCard extends StatelessWidget {
@@ -13,8 +13,7 @@ class RecommendationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final en = Bilingual.en;
-    final ur = Bilingual.ur;
+    final l10n = AppLocalizations.of(context);
 
     return Material(
       color: AppColors.surface,
@@ -53,39 +52,35 @@ class RecommendationCard extends StatelessWidget {
                       spacing: 6,
                       children: [
                         Text(
-                          en.recommendationLabel,
-                          style: AppTypography.latin(
+                          l10n.recommendationLabel,
+                          style: AppTypography.localized(
+                            context,
                             size: 13.5,
                             weight: FontWeight.w800,
+                            height: 1.4,
                           ),
                         ),
                         Text(
-                          '• ${en.agronomistAiTag}',
-                          style: AppTypography.latin(
+                          '• ${l10n.agronomistAiTag}',
+                          style: AppTypography.localized(
+                            context,
                             size: 12,
                             weight: FontWeight.w700,
                             color: AppColors.primary,
+                            height: 1.4,
                           ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 3),
                     Text(
-                      en.sampleCropAdvice,
-                      style: AppTypography.latin(
+                      l10n.sampleCropAdvice,
+                      style: AppTypography.localized(
+                        context,
                         size: 13,
                         weight: FontWeight.w500,
                         color: AppColors.textSecondary,
-                      ),
-                    ),
-                    Text(
-                      ur.sampleCropAdvice,
-                      textDirection: TextDirection.rtl,
-                      style: AppTypography.urdu(
-                        size: 13,
-                        weight: FontWeight.w500,
-                        color: AppColors.textPrimary,
-                        height: 1.6,
+                        height: 1.5,
                       ),
                     ),
                   ],

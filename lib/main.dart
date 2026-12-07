@@ -2,8 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'app/app.dart';
+import 'app/locale_scope.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Report Flutter framework errors in one place. In later phases this is
@@ -19,5 +20,6 @@ void main() {
     return true;
   };
 
-  runApp(const AgronexApp());
+  final localeController = await LocaleController.load();
+  runApp(AgronexApp(localeController: localeController));
 }

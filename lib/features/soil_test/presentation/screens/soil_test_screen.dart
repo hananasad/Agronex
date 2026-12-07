@@ -6,18 +6,13 @@ import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../../l10n/bilingual.dart';
 import '../../../../shared/widgets/buttons/bilingual_primary_button.dart';
 import '../../../auth/presentation/widgets/field_error_text.dart';
 import '../../../farm/data/models/farm_profile.dart';
 import '../../data/models/soil_test_record.dart';
 import '../widgets/soil_parameter_card.dart';
 
-/// Soil Test screen (UI reference page 4).
-///
-/// Supports manual laboratory entry for pH, N, P, K (prominent) and optional
-/// Moisture, Temperature, EC (expandable). Smart Soil Analyzer scanning is
-/// kept visible as a Phase 11 coming-soon option.
+/// Soil Test screen (UI reference page 4) in the active language.
 class SoilTestScreen extends StatefulWidget {
   const SoilTestScreen({super.key});
 
@@ -84,15 +79,16 @@ class _SoilTestScreenState extends State<SoilTestScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final en = Bilingual.en;
-    final ur = Bilingual.ur;
 
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
-            _SoilTestTopBar(onInfoTap: _showSensorComingSoon),
+            _SoilTestTopBar(
+              title: l10n.soilTestTitle,
+              onInfoTap: _showSensorComingSoon,
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(
@@ -107,36 +103,24 @@ class _SoilTestScreenState extends State<SoilTestScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       _SoilTestBanner(
-                        tag: en.precisionAgronomyTag,
-                        title: en.diagnosticLabParameters,
+                        tag: l10n.precisionAgronomyTag,
+                        title: l10n.diagnosticLabParameters,
                       ),
                       const SizedBox(height: AppSpacing.md),
                       Text(
-                        en.enterSoilManually,
-                        style: AppTypography.latin(
+                        l10n.enterSoilManually,
+                        style: AppTypography.localized(
+                          context,
                           size: 16,
                           weight: FontWeight.w700,
-                        ),
-                      ),
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: Text(
-                          ur.enterSoilManually,
-                          textDirection: TextDirection.rtl,
-                          style: AppTypography.urdu(
-                            size: 14,
-                            weight: FontWeight.w500,
-                            color: AppColors.textSecondary,
-                            height: 1.5,
-                          ),
+                          height: 1.4,
                         ),
                       ),
                       const SizedBox(height: AppSpacing.md),
                       SoilParameterCard(
                         icon: Icons.science_outlined,
                         iconColor: AppColors.primaryDark,
-                        labelEnglish: en.soilPhFieldLabel,
-                        labelUrdu: ur.soilPhFieldLabel,
+                        label: l10n.soilPhFieldLabel,
                         controller: _phController,
                         hint: '6.5',
                         validator: (v) =>
@@ -146,8 +130,7 @@ class _SoilTestScreenState extends State<SoilTestScreen> {
                       SoilParameterCard(
                         icon: Icons.water_drop_outlined,
                         iconColor: AppColors.primary,
-                        labelEnglish: en.nitrogenFieldLabel,
-                        labelUrdu: ur.nitrogenFieldLabel,
+                        label: l10n.nitrogenFieldLabel,
                         controller: _nitrogenController,
                         hint: '50',
                         unit: 'ppm',
@@ -158,8 +141,7 @@ class _SoilTestScreenState extends State<SoilTestScreen> {
                       SoilParameterCard(
                         icon: Icons.grain_rounded,
                         iconColor: AppColors.amberIcon,
-                        labelEnglish: en.phosphorusFieldLabel,
-                        labelUrdu: ur.phosphorusFieldLabel,
+                        label: l10n.phosphorusFieldLabel,
                         controller: _phosphorusController,
                         hint: '20',
                         unit: 'ppm',
@@ -170,8 +152,7 @@ class _SoilTestScreenState extends State<SoilTestScreen> {
                       SoilParameterCard(
                         icon: Icons.eco_outlined,
                         iconColor: AppColors.primaryDark,
-                        labelEnglish: en.potassiumFieldLabel,
-                        labelUrdu: ur.potassiumFieldLabel,
+                        label: l10n.potassiumFieldLabel,
                         controller: _potassiumController,
                         hint: '80',
                         unit: 'ppm',
@@ -185,8 +166,7 @@ class _SoilTestScreenState extends State<SoilTestScreen> {
                           SoilParameterCard(
                             icon: Icons.opacity_outlined,
                             iconColor: AppColors.primary,
-                            labelEnglish: en.moistureFieldLabel,
-                            labelUrdu: ur.moistureFieldLabel,
+                            label: l10n.moistureFieldLabel,
                             controller: _moistureController,
                             hint: l10n.optionalHint,
                             unit: '%',
@@ -199,8 +179,7 @@ class _SoilTestScreenState extends State<SoilTestScreen> {
                           SoilParameterCard(
                             icon: Icons.thermostat_outlined,
                             iconColor: AppColors.amberIcon,
-                            labelEnglish: en.temperatureFieldLabel,
-                            labelUrdu: ur.temperatureFieldLabel,
+                            label: l10n.temperatureFieldLabel,
                             controller: _temperatureController,
                             hint: l10n.optionalHint,
                             unit: '°C',
@@ -213,8 +192,7 @@ class _SoilTestScreenState extends State<SoilTestScreen> {
                           SoilParameterCard(
                             icon: Icons.bolt_outlined,
                             iconColor: AppColors.primaryDark,
-                            labelEnglish: en.ecFieldLabel,
-                            labelUrdu: ur.ecFieldLabel,
+                            label: l10n.ecFieldLabel,
                             controller: _ecController,
                             hint: l10n.optionalHint,
                             unit: 'mS',
@@ -226,14 +204,12 @@ class _SoilTestScreenState extends State<SoilTestScreen> {
                       ),
                       const SizedBox(height: AppSpacing.md),
                       _FertileRangeReferenceCard(
-                        english: en.standardFertileRange,
-                        urdu: ur.standardFertileRange,
-                        badge: en.soilPhStatusOptimal,
+                        label: l10n.standardFertileRange,
+                        badge: l10n.soilPhStatusOptimal,
                       ),
                       const SizedBox(height: AppSpacing.lg),
                       BilingualPrimaryButton(
-                        english: en.analyzeSoilAction,
-                        urdu: ur.analyzeSoilAction,
+                        label: l10n.analyzeSoilAction,
                         onPressed: _analyzeSoil,
                       ),
                       const SizedBox(height: AppSpacing.md),
@@ -247,10 +223,12 @@ class _SoilTestScreenState extends State<SoilTestScreen> {
                           ),
                           label: Text(
                             l10n.scanSensorStickAction,
-                            style: AppTypography.latin(
+                            style: AppTypography.localized(
+                              context,
                               size: 13,
                               weight: FontWeight.w600,
                               color: AppColors.textSecondary,
+                              height: 1.4,
                             ),
                           ),
                         ),
@@ -268,15 +246,13 @@ class _SoilTestScreenState extends State<SoilTestScreen> {
 }
 
 class _SoilTestTopBar extends StatelessWidget {
-  const _SoilTestTopBar({required this.onInfoTap});
+  const _SoilTestTopBar({required this.title, required this.onInfoTap});
 
+  final String title;
   final VoidCallback onInfoTap;
 
   @override
   Widget build(BuildContext context) {
-    final en = Bilingual.en;
-    final ur = Bilingual.ur;
-
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.md,
@@ -294,24 +270,15 @@ class _SoilTestTopBar extends StatelessWidget {
             tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           ),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Text(
-                  en.soilTestTitle,
-                  style: AppTypography.latin(size: 17, weight: FontWeight.w800),
-                ),
-                Text(
-                  ur.soilTestTitle,
-                  textDirection: TextDirection.rtl,
-                  style: AppTypography.urdu(
-                    size: 12.5,
-                    weight: FontWeight.w600,
-                    color: AppColors.primary,
-                    height: 1.4,
-                  ),
-                ),
-              ],
+            child: Text(
+              title,
+              textAlign: TextAlign.center,
+              style: AppTypography.localized(
+                context,
+                size: 17,
+                weight: FontWeight.w800,
+                height: 1.4,
+              ),
             ),
           ),
           IconButton(
@@ -363,9 +330,10 @@ class _SoilTestBanner extends StatelessWidget {
                 ),
               ),
             ),
-            Positioned(
-              left: AppSpacing.md,
-              right: AppSpacing.md,
+            Positioned.directional(
+              textDirection: Directionality.of(context),
+              start: AppSpacing.md,
+              end: AppSpacing.md,
               bottom: AppSpacing.md,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -380,11 +348,13 @@ class _SoilTestBanner extends StatelessWidget {
                       const SizedBox(width: 6),
                       Text(
                         tag,
-                        style: AppTypography.latin(
+                        style: AppTypography.localized(
+                          context,
                           size: 11,
                           weight: FontWeight.w700,
                           color: AppColors.onHeroAccent,
                           letterSpacing: 0.7,
+                          height: 1.4,
                         ),
                       ),
                     ],
@@ -392,10 +362,12 @@ class _SoilTestBanner extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     title,
-                    style: AppTypography.latin(
+                    style: AppTypography.localized(
+                      context,
                       size: 17,
                       weight: FontWeight.w800,
                       color: Colors.white,
+                      height: 1.4,
                     ),
                   ),
                 ],
@@ -436,7 +408,12 @@ class _OptionalSensorSection extends StatelessWidget {
           leading: const Icon(Icons.tune_rounded, color: AppColors.primaryDark),
           title: Text(
             title,
-            style: AppTypography.latin(size: 13.5, weight: FontWeight.w700),
+            style: AppTypography.localized(
+              context,
+              size: 13.5,
+              weight: FontWeight.w700,
+              height: 1.4,
+            ),
           ),
           children: children,
         ),
@@ -446,14 +423,9 @@ class _OptionalSensorSection extends StatelessWidget {
 }
 
 class _FertileRangeReferenceCard extends StatelessWidget {
-  const _FertileRangeReferenceCard({
-    required this.english,
-    required this.urdu,
-    required this.badge,
-  });
+  const _FertileRangeReferenceCard({required this.label, required this.badge});
 
-  final String english;
-  final String urdu;
+  final String label;
   final String badge;
 
   @override
@@ -476,27 +448,14 @@ class _FertileRangeReferenceCard extends StatelessWidget {
           ),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  english,
-                  style: AppTypography.latin(
-                    size: 13.5,
-                    weight: FontWeight.w700,
-                  ),
-                ),
-                Text(
-                  urdu,
-                  textDirection: TextDirection.rtl,
-                  style: AppTypography.urdu(
-                    size: 12,
-                    weight: FontWeight.w500,
-                    color: AppColors.textSecondary,
-                    height: 1.4,
-                  ),
-                ),
-              ],
+            child: Text(
+              label,
+              style: AppTypography.localized(
+                context,
+                size: 13.5,
+                weight: FontWeight.w700,
+                height: 1.4,
+              ),
             ),
           ),
           Container(
@@ -507,10 +466,12 @@ class _FertileRangeReferenceCard extends StatelessWidget {
             ),
             child: Text(
               badge,
-              style: AppTypography.latin(
+              style: AppTypography.localized(
+                context,
                 size: 12,
                 weight: FontWeight.w700,
                 color: AppColors.primaryDark,
+                height: 1.3,
               ),
             ),
           ),

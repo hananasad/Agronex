@@ -11,4 +11,7 @@ abstract final class AppConfig {
 
   /// UI languages approved for the project: English and Urdu.
   static const List<String> supportedLanguageCodes = ['en', 'ur'];
+
+  /// Temporary sample support email shown in Contact Us.
+  static const String supportEmail = 'support@agronex.example';
 }

@@ -14,8 +14,7 @@ import '../layout/bilingual_label.dart';
 class AppTextField extends StatelessWidget {
   const AppTextField({
     super.key,
-    required this.labelEnglish,
-    required this.labelUrdu,
+    required this.label,
     required this.icon,
     required this.controller,
     this.hint,
@@ -31,8 +30,7 @@ class AppTextField extends StatelessWidget {
     this.textDirection = TextDirection.ltr,
   });
 
-  final String labelEnglish;
-  final String labelUrdu;
+  final String label;
   final IconData icon;
   final TextEditingController controller;
   final String? hint;
@@ -52,7 +50,7 @@ class AppTextField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        BilingualLabel(english: labelEnglish, urdu: labelUrdu),
+        BilingualLabel(text: label),
         const SizedBox(height: AppSpacing.sm),
         TextFormField(
           controller: controller,

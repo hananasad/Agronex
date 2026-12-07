@@ -865,6 +865,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Skip'**
   String get skipAction;
+
+  /// No description provided for @chooseLanguageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Your Language'**
+  String get chooseLanguageTitle;
+
+  /// No description provided for @chooseLanguageSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your preferred language for Agronex'**
+  String get chooseLanguageSubtitle;
+
+  /// No description provided for @weatherHumidityCondition.
+  ///
+  /// In en, this message translates to:
+  /// **'Humidity 42% • Sunny'**
+  String get weatherHumidityCondition;
+
+  /// No description provided for @weatherRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Punjab, Pakistan'**
+  String get weatherRegion;
+
+  /// No description provided for @irrigationTimeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Best canal irrigation time tomorrow: 06:00 AM'**
+  String get irrigationTimeText;
+
+  /// No description provided for @soilParametersHumidity.
+  ///
+  /// In en, this message translates to:
+  /// **'Moisture'**
+  String get soilParametersHumidity;
+
+  /// No description provided for @soilParametersTemperature.
+  ///
+  /// In en, this message translates to:
+  /// **'Temp'**
+  String get soilParametersTemperature;
+
+  /// No description provided for @soilParametersEc.
+  ///
+  /// In en, this message translates to:
+  /// **'EC'**
+  String get soilParametersEc;
+
+  /// No description provided for @profileMenuTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account & Support'**
+  String get profileMenuTitle;
+
+  /// No description provided for @customerFeedbackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer Feedback'**
+  String get customerFeedbackTitle;
+
+  /// No description provided for @feedbackSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your thoughts to help improve Agronex.'**
+  String get feedbackSubtitle;
+
+  /// No description provided for @feedbackSubjectLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get feedbackSubjectLabel;
+
+  /// No description provided for @feedbackSubjectHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Soil test suggestion'**
+  String get feedbackSubjectHint;
+
+  /// No description provided for @feedbackMessageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Feedback'**
+  String get feedbackMessageLabel;
+
+  /// No description provided for @feedbackMessageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your feedback here...'**
+  String get feedbackMessageHint;
+
+  /// No description provided for @submitFeedbackAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Feedback'**
+  String get submitFeedbackAction;
+
+  /// No description provided for @feedbackSubmittedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you! Your feedback has been saved locally.'**
+  String get feedbackSubmittedMessage;
+
+  /// No description provided for @errorFeedbackRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter both subject and feedback message.'**
+  String get errorFeedbackRequired;
+
+  /// No description provided for @contactUsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Us'**
+  String get contactUsTitle;
+
+  /// No description provided for @contactUsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Need help? Reach our support team at:'**
+  String get contactUsSubtitle;
+
+  /// No description provided for @contactUsSampleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary sample support email (no live inbox yet).'**
+  String get contactUsSampleNote;
+
+  /// No description provided for @changeLanguageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Your Language'**
+  String get changeLanguageTitle;
 }
 
 class _AppLocalizationsDelegate

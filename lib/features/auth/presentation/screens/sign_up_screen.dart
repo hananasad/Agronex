@@ -5,7 +5,6 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../../l10n/bilingual.dart';
 import '../../../../shared/widgets/buttons/bilingual_primary_button.dart';
 import '../../../../shared/widgets/inputs/app_text_field.dart';
 import '../widgets/auth_account_link.dart';
@@ -13,11 +12,6 @@ import '../widgets/auth_layout.dart';
 import '../widgets/field_error_text.dart';
 
 /// Sign Up screen: Farmer Name, Phone Number and Password.
-///
-/// The reference PDF does not contain a Sign Up page. This screen reuses the
-/// Login design (same hero, card, fields and button) and is waiting for the
-/// user's review. It is TEMPORARY in behaviour: no account is created until
-/// the backend exists.
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
 
@@ -51,22 +45,17 @@ class _SignUpScreenState extends State<SignUpScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final en = Bilingual.en;
-    final ur = Bilingual.ur;
 
     return AuthLayout(
-      heroTitleEnglish: en.createAccountTitle,
-      heroTitleUrdu: ur.createAccountTitle,
-      heroSubtitleEnglish: en.welcomeSubtitle,
-      heroSubtitleUrdu: ur.welcomeSubtitle,
+      heroTitle: l10n.createAccountTitle,
+      heroSubtitle: l10n.welcomeSubtitle,
       form: Form(
         key: _formKey,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             AppTextField(
-              labelEnglish: en.farmerName,
-              labelUrdu: ur.farmerName,
+              label: l10n.farmerName,
               icon: Icons.person,
               hint: l10n.farmerNameHint,
               controller: _nameController,
@@ -78,8 +67,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
             ),
             const SizedBox(height: AppSpacing.lg),
             AppTextField(
-              labelEnglish: en.phoneNumber,
-              labelUrdu: ur.phoneNumber,
+              label: l10n.phoneNumber,
               icon: Icons.phone,
               prefixText: '+92',
               hint: l10n.phoneHint,
@@ -95,8 +83,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
             ),
             const SizedBox(height: AppSpacing.lg),
             AppTextField(
-              labelEnglish: en.password,
-              labelUrdu: ur.password,
+              label: l10n.password,
               icon: Icons.lock,
               hint: '••••••••',
               controller: _passwordController,
@@ -119,8 +106,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
             ),
             const SizedBox(height: AppSpacing.lg),
             BilingualPrimaryButton(
-              english: en.createAccount,
-              urdu: ur.createAccount,
+              label: l10n.createAccount,
               onPressed: _submit,
             ),
           ],
@@ -128,8 +114,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
       ),
       accountLink: AuthAccountLink(
         question: l10n.haveAccount,
-        actionEnglish: en.login,
-        actionUrdu: ur.login,
+        actionLabel: l10n.login,
         onTap: () => Navigator.of(context).pop(),
       ),
     );

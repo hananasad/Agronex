@@ -8,13 +8,9 @@ import '../../features/dashboard/presentation/screens/home_dashboard_screen.dart
 import '../../features/farm/presentation/screens/farm_setup_screen.dart';
 import '../../features/history/presentation/screens/history_screen.dart';
 import '../../l10n/app_localizations.dart';
-import '../../l10n/bilingual.dart';
 import '../../shared/widgets/layout/agronex_top_bar.dart';
 
 /// Main bottom-navigation shell hosting Home, Farm, History, and AI tabs.
-///
-/// In Phase 3, Home and Farm are implemented; History and AI show simple
-/// coming-soon placeholders until Phases 4 and 10.
 class MainShell extends StatefulWidget {
   const MainShell({super.key, this.initialIndex = 0});
 
@@ -27,11 +23,118 @@ class MainShell extends StatefulWidget {
 class _MainShellState extends State<MainShell> {
   late int _index = widget.initialIndex;
 
+  void _openProfileMenu() {
+    final l10n = AppLocalizations.of(context);
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: AppColors.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadius.card),
+        ),
+      ),
+      builder: (sheetContext) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.lg,
+                    vertical: AppSpacing.sm,
+                  ),
+                  child: Row(
+                    children: [
+                      const CircleAvatar(
+                        radius: 18,
+                        backgroundImage: AssetImage(
+                          'assets/images/login_hero.jpg',
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacing.md),
+                      Expanded(
+                        child: Text(
+                          l10n.profileMenuTitle,
+                          style: AppTypography.localized(
+                            context,
+                            size: 16,
+                            weight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Divider(height: 1, color: AppColors.cardBorder),
+                ListTile(
+                  leading: const Icon(
+                    Icons.feedback_outlined,
+                    color: AppColors.primaryDark,
+                  ),
+                  title: Text(
+                    l10n.customerFeedbackTitle,
+                    style: AppTypography.localized(
+                      context,
+                      size: 14.5,
+                      weight: FontWeight.w600,
+                    ),
+                  ),
+                  onTap: () {
+                    Navigator.of(sheetContext).pop();
+                    Navigator.of(context).pushNamed(AppRoutes.feedback);
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(
+                    Icons.support_agent_outlined,
+                    color: AppColors.primaryDark,
+                  ),
+                  title: Text(
+                    l10n.contactUsTitle,
+                    style: AppTypography.localized(
+                      context,
+                      size: 14.5,
+                      weight: FontWeight.w600,
+                    ),
+                  ),
+                  onTap: () {
+                    Navigator.of(sheetContext).pop();
+                    Navigator.of(context).pushNamed(AppRoutes.contactUs);
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(
+                    Icons.language_rounded,
+                    color: AppColors.primaryDark,
+                  ),
+                  title: Text(
+                    l10n.changeLanguageTitle,
+                    style: AppTypography.localized(
+                      context,
+                      size: 14.5,
+                      weight: FontWeight.w600,
+                    ),
+                  ),
+                  onTap: () {
+                    Navigator.of(sheetContext).pop();
+                    Navigator.of(
+                      context,
+                    ).pushNamed(AppRoutes.languageSelection, arguments: true);
+                  },
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final en = Bilingual.en;
-    final ur = Bilingual.ur;
 
     final subtitle = switch (_index) {
       0 => l10n.homeDashboardTitle,
@@ -54,6 +157,7 @@ class _MainShellState extends State<MainShell> {
                     SnackBar(content: Text(l10n.featureComingSoon)),
                   );
               },
+              onProfileTap: _openProfileMenu,
             ),
             Expanded(
               child: switch (_index) {
@@ -73,7 +177,7 @@ class _MainShellState extends State<MainShell> {
                 ),
                 _ => _TabPlaceholder(
                   icon: Icons.psychology_outlined,
-                  title: '${en.askAgriAiTitle} • ${ur.askAgriAiTitle}',
+                  title: l10n.askAgriAiTitle,
                   message: l10n.featureComingSoon,
                 ),
               },
@@ -95,32 +199,28 @@ class _MainShellState extends State<MainShell> {
                 _NavTab(
                   icon: Icons.home_outlined,
                   activeIcon: Icons.home_rounded,
-                  english: en.navHome,
-                  urdu: ur.navHome,
+                  label: l10n.navHome,
                   selected: _index == 0,
                   onTap: () => setState(() => _index = 0),
                 ),
                 _NavTab(
                   icon: Icons.agriculture_outlined,
                   activeIcon: Icons.agriculture_rounded,
-                  english: en.navFarm,
-                  urdu: ur.navFarm,
+                  label: l10n.navFarm,
                   selected: _index == 1,
                   onTap: () => setState(() => _index = 1),
                 ),
                 _NavTab(
                   icon: Icons.history_rounded,
                   activeIcon: Icons.history_rounded,
-                  english: en.navHistory,
-                  urdu: ur.navHistory,
+                  label: l10n.navHistory,
                   selected: _index == 2,
                   onTap: () => setState(() => _index = 2),
                 ),
                 _NavTab(
                   icon: Icons.psychology_outlined,
                   activeIcon: Icons.psychology_rounded,
-                  english: en.navAi,
-                  urdu: ur.navAi,
+                  label: l10n.navAi,
                   selected: _index == 3,
                   onTap: () => setState(() => _index = 3),
                 ),
@@ -137,16 +237,14 @@ class _NavTab extends StatelessWidget {
   const _NavTab({
     required this.icon,
     required this.activeIcon,
-    required this.english,
-    required this.urdu,
+    required this.label,
     required this.selected,
     required this.onTap,
   });
 
   final IconData icon;
   final IconData activeIcon;
-  final String english;
-  final String urdu;
+  final String label;
   final bool selected;
   final VoidCallback onTap;
 
@@ -162,36 +260,16 @@ class _NavTab extends StatelessWidget {
           children: [
             Icon(selected ? activeIcon : icon, size: 22, color: color),
             const SizedBox(height: 2),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Flexible(
-                  child: Text(
-                    english,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTypography.latin(
-                      size: 11.5,
-                      weight: selected ? FontWeight.w700 : FontWeight.w500,
-                      color: color,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 4),
-                Flexible(
-                  child: Text(
-                    urdu,
-                    textDirection: TextDirection.rtl,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTypography.urdu(
-                      size: 11,
-                      weight: selected ? FontWeight.w600 : FontWeight.w500,
-                      color: color,
-                      height: 1.4,
-                    ),
-                  ),
-                ),
-              ],
+            Text(
+              label,
+              overflow: TextOverflow.ellipsis,
+              style: AppTypography.localized(
+                context,
+                size: 12,
+                weight: selected ? FontWeight.w700 : FontWeight.w500,
+                color: color,
+                height: 1.4,
+              ),
             ),
           ],
         ),
@@ -232,13 +310,18 @@ class _TabPlaceholder extends StatelessWidget {
             Text(
               title,
               textAlign: TextAlign.center,
-              style: AppTypography.latin(size: 18, weight: FontWeight.w700),
+              style: AppTypography.localized(
+                context,
+                size: 18,
+                weight: FontWeight.w700,
+              ),
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
               message,
               textAlign: TextAlign.center,
-              style: AppTypography.latin(
+              style: AppTypography.localized(
+                context,
                 size: 13.5,
                 weight: FontWeight.w500,
                 color: AppColors.textSecondary,

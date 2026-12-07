@@ -409,4 +409,75 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get skipAction => 'چھوڑیں';
+
+  @override
+  String get chooseLanguageTitle => 'اپنی زبان منتخب کریں';
+
+  @override
+  String get chooseLanguageSubtitle =>
+      'ایگرونیکس کے لیے اپنی پسندیدہ زبان منتخب کریں';
+
+  @override
+  String get weatherHumidityCondition => 'نمی 42% • دھوپ دار موسم';
+
+  @override
+  String get weatherRegion => 'پنجاب، پاکستان';
+
+  @override
+  String get irrigationTimeText => 'کل صبح نہری پانی کا بہترین وقت: 06:00 بجے';
+
+  @override
+  String get soilParametersHumidity => 'نمی';
+
+  @override
+  String get soilParametersTemperature => 'درجہ حرارت';
+
+  @override
+  String get soilParametersEc => 'ای سی';
+
+  @override
+  String get profileMenuTitle => 'اکاؤنٹ اور سپورٹ';
+
+  @override
+  String get customerFeedbackTitle => 'کسٹمر فیڈبیک';
+
+  @override
+  String get feedbackSubtitle =>
+      'ایگرونیکس کو بہتر بنانے کے لیے اپنی رائے دیں۔';
+
+  @override
+  String get feedbackSubjectLabel => 'موضوع';
+
+  @override
+  String get feedbackSubjectHint => 'مثلاً مٹی کے ٹیسٹ کے بارے میں تجویز';
+
+  @override
+  String get feedbackMessageLabel => 'آپ کی رائے';
+
+  @override
+  String get feedbackMessageHint => 'یہاں اپنی رائے لکھیں...';
+
+  @override
+  String get submitFeedbackAction => 'رائے جمع کروائیں';
+
+  @override
+  String get feedbackSubmittedMessage =>
+      'شکریہ! آپ کی رائے مقامی طور پر محفوظ ہو گئی ہے۔';
+
+  @override
+  String get errorFeedbackRequired =>
+      'براہ کرم موضوع اور پیغام دونوں درج کریں۔';
+
+  @override
+  String get contactUsTitle => 'ہم سے رابطہ کریں';
+
+  @override
+  String get contactUsSubtitle => 'مدد کے لیے ہماری سپورٹ ٹیم سے رابطہ کریں:';
+
+  @override
+  String get contactUsSampleNote =>
+      'عارضی نمونہ سپورٹ ای میل (ابھی لائیو نہیں)۔';
+
+  @override
+  String get changeLanguageTitle => 'اپنی زبان تبدیل کریں';
 }

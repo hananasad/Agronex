@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_typography.dart';
-import '../../../../l10n/bilingual.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/models/dashboard_summary.dart';
 
 /// Dark-green irrigation schedule preview card on Home Dashboard (page 3).
@@ -19,8 +19,7 @@ class IrrigationScheduleCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final en = Bilingual.en;
-    final ur = Bilingual.ur;
+    final l10n = AppLocalizations.of(context);
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
@@ -49,22 +48,24 @@ class IrrigationScheduleCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  en.irrigationScheduleTitle,
-                  style: AppTypography.latin(
+                  l10n.irrigationScheduleTitle,
+                  style: AppTypography.localized(
+                    context,
                     size: 18,
                     weight: FontWeight.w800,
                     color: Colors.white,
+                    height: 1.4,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  summary.irrigationTimeUrdu,
-                  textDirection: TextDirection.rtl,
-                  style: AppTypography.urdu(
+                  l10n.irrigationTimeText,
+                  style: AppTypography.localized(
+                    context,
                     size: 13.5,
                     weight: FontWeight.w500,
                     color: Colors.white,
-                    height: 1.6,
+                    height: 1.5,
                   ),
                 ),
               ],
@@ -82,29 +83,15 @@ class IrrigationScheduleCard extends StatelessWidget {
                   horizontal: AppSpacing.md,
                   vertical: 10,
                 ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      en.detailsAction,
-                      style: AppTypography.latin(
-                        size: 13,
-                        weight: FontWeight.w700,
-                        color: AppColors.primaryDark,
-                      ),
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      ur.detailsAction,
-                      textDirection: TextDirection.rtl,
-                      style: AppTypography.urdu(
-                        size: 13,
-                        weight: FontWeight.w600,
-                        color: AppColors.primaryDark,
-                        height: 1.4,
-                      ),
-                    ),
-                  ],
+                child: Text(
+                  l10n.detailsAction,
+                  style: AppTypography.localized(
+                    context,
+                    size: 13,
+                    weight: FontWeight.w700,
+                    color: AppColors.primaryDark,
+                    height: 1.4,
+                  ),
                 ),
               ),
             ),

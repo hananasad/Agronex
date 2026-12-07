@@ -5,16 +5,13 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../../l10n/bilingual.dart';
 import '../../../soil_test/data/models/soil_test_record.dart';
 import '../../data/repositories/soil_history_memory_store.dart';
 import '../widgets/history_record_card.dart';
 
 enum _HistoryFilter { all, manualLab, smartAnalyzer }
 
-/// Proposed Soil Test History screen (not part of the reference PDF).
-///
-/// Displays in-memory session reports and clearly labelled sample records.
+/// Proposed Soil Test History screen in the active language.
 class HistoryScreen extends StatefulWidget {
   const HistoryScreen({super.key, this.onRunNewTest});
 
@@ -45,8 +42,6 @@ class _HistoryScreenState extends State<HistoryScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final en = Bilingual.en;
-    final ur = Bilingual.ur;
 
     final allRecords = SoilHistoryMemoryStore.records;
     final filtered = switch (_filter) {
@@ -72,27 +67,14 @@ class _HistoryScreenState extends State<HistoryScreen> {
           Row(
             children: [
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      en.historyTitle,
-                      style: AppTypography.latin(
-                        size: 18,
-                        weight: FontWeight.w800,
-                      ),
-                    ),
-                    Text(
-                      ur.historyTitle,
-                      textDirection: TextDirection.rtl,
-                      style: AppTypography.urdu(
-                        size: 14,
-                        weight: FontWeight.w600,
-                        color: AppColors.primaryDark,
-                        height: 1.5,
-                      ),
-                    ),
-                  ],
+                child: Text(
+                  l10n.historyTitle,
+                  style: AppTypography.localized(
+                    context,
+                    size: 18,
+                    weight: FontWeight.w800,
+                    height: 1.4,
+                  ),
                 ),
               ),
               FilledButton.icon(
@@ -104,10 +86,12 @@ class _HistoryScreenState extends State<HistoryScreen> {
                 icon: const Icon(Icons.add, size: 18),
                 label: Text(
                   l10n.newSoilTestAction,
-                  style: AppTypography.latin(
+                  style: AppTypography.localized(
+                    context,
                     size: 12.5,
                     weight: FontWeight.w700,
                     color: Colors.white,
+                    height: 1.3,
                   ),
                 ),
               ),
@@ -116,10 +100,12 @@ class _HistoryScreenState extends State<HistoryScreen> {
           const SizedBox(height: 4),
           Text(
             l10n.historySubtitle,
-            style: AppTypography.latin(
+            style: AppTypography.localized(
+              context,
               size: 12,
               weight: FontWeight.w500,
               color: AppColors.textSecondary,
+              height: 1.4,
             ),
           ),
           const SizedBox(height: AppSpacing.md),
@@ -164,7 +150,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   Text(
                     l10n.historyEmptyTitle,
                     textAlign: TextAlign.center,
-                    style: AppTypography.latin(
+                    style: AppTypography.localized(
+                      context,
                       size: 15,
                       weight: FontWeight.w700,
                     ),
@@ -173,7 +160,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   Text(
                     l10n.historyEmptySubtitle,
                     textAlign: TextAlign.center,
-                    style: AppTypography.latin(
+                    style: AppTypography.localized(
+                      context,
                       size: 12.5,
                       weight: FontWeight.w500,
                       color: AppColors.textSecondary,
@@ -212,10 +200,12 @@ class _FilterChip extends StatelessWidget {
     return ChoiceChip(
       label: Text(
         label,
-        style: AppTypography.latin(
+        style: AppTypography.localized(
+          context,
           size: 12,
           weight: FontWeight.w700,
           color: selected ? Colors.white : AppColors.textSecondary,
+          height: 1.3,
         ),
       ),
       selected: selected,

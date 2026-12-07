@@ -4,20 +4,14 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../../l10n/bilingual.dart';
 
-/// Crop Suitability card on Soil Report (page 5).
-///
-/// Clearly states that actual crop recommendations require the Phase 7 AI model
-/// instead of showing a fabricated 95% score.
+/// Crop Suitability card on Soil Report (page 5) in the active language.
 class CropSuitabilityCard extends StatelessWidget {
   const CropSuitabilityCard({super.key});
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final en = Bilingual.en;
-    final ur = Bilingual.ur;
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
@@ -53,27 +47,14 @@ class CropSuitabilityCard extends StatelessWidget {
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      en.cropSuitabilityTitle,
-                      style: AppTypography.latin(
-                        size: 15,
-                        weight: FontWeight.w800,
-                      ),
-                    ),
-                    Text(
-                      ur.cropSuitabilityTitle,
-                      textDirection: TextDirection.rtl,
-                      style: AppTypography.urdu(
-                        size: 13,
-                        weight: FontWeight.w500,
-                        color: AppColors.textSecondary,
-                        height: 1.5,
-                      ),
-                    ),
-                  ],
+                child: Text(
+                  l10n.cropSuitabilityTitle,
+                  style: AppTypography.localized(
+                    context,
+                    size: 15,
+                    weight: FontWeight.w800,
+                    height: 1.4,
+                  ),
                 ),
               ),
               Container(
@@ -87,10 +68,12 @@ class CropSuitabilityCard extends StatelessWidget {
                 ),
                 child: Text(
                   l10n.pendingAiPhase7,
-                  style: AppTypography.latin(
+                  style: AppTypography.localized(
+                    context,
                     size: 11.5,
                     weight: FontWeight.w700,
                     color: Colors.white,
+                    height: 1.3,
                   ),
                 ),
               ),
@@ -99,10 +82,12 @@ class CropSuitabilityCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.sm),
           Text(
             l10n.cropSuitabilityPendingNote,
-            style: AppTypography.latin(
+            style: AppTypography.localized(
+              context,
               size: 12,
               weight: FontWeight.w500,
               color: AppColors.textSecondary,
+              height: 1.5,
             ),
           ),
         ],

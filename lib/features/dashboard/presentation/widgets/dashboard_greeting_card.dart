@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_typography.dart';
-import '../../../../l10n/bilingual.dart';
+import '../../../../l10n/app_localizations.dart';
 
-/// Top greeting card on Home Dashboard (page 3).
+/// Top greeting card on Home Dashboard (page 3) in the active language.
 class DashboardGreetingCard extends StatelessWidget {
   const DashboardGreetingCard({
     super.key,
@@ -18,8 +18,7 @@ class DashboardGreetingCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final en = Bilingual.en;
-    final ur = Bilingual.ur;
+    final l10n = AppLocalizations.of(context);
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
@@ -63,24 +62,16 @@ class DashboardGreetingCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${en.greetingPrefix}, $farmerName!',
-                  style: AppTypography.latin(
+                  '${l10n.greetingPrefix}, $farmerName!',
+                  style: AppTypography.localized(
+                    context,
                     size: 16.5,
                     weight: FontWeight.w800,
                     color: AppColors.textPrimary,
+                    height: 1.4,
                   ),
                 ),
-                Text(
-                  '${ur.greetingPrefix}، $farmerName!',
-                  textDirection: TextDirection.rtl,
-                  style: AppTypography.urdu(
-                    size: 16,
-                    weight: FontWeight.w600,
-                    color: AppColors.primaryDark,
-                    height: 1.6,
-                  ),
-                ),
-                const SizedBox(height: 2),
+                const SizedBox(height: 4),
                 Row(
                   children: [
                     const Icon(
@@ -91,11 +82,13 @@ class DashboardGreetingCard extends StatelessWidget {
                     const SizedBox(width: 4),
                     Expanded(
                       child: Text(
-                        '${en.welcomeTitle} • ${ur.welcomeTitle}',
-                        style: AppTypography.latin(
-                          size: 11.5,
+                        l10n.welcomeTitle,
+                        style: AppTypography.localized(
+                          context,
+                          size: 12,
                           weight: FontWeight.w600,
                           color: AppColors.primaryDark,
+                          height: 1.4,
                         ),
                       ),
                     ),
