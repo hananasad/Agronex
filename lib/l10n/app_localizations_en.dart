@@ -480,4 +480,178 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get changeLanguageTitle => 'Change Your Language';
+
+  @override
+  String get plantDiseaseScanTitle => 'Plant Disease Scan';
+
+  @override
+  String get aiOpticalDiagnostic => 'AI Optical Diagnostic';
+
+  @override
+  String get goodLightingRecommended => 'Good Lighting Recommended';
+
+  @override
+  String get autoFocusingLabel => 'AUTO-FOCUSING';
+
+  @override
+  String get leafDetectedDemoLabel => 'Leaf Preview Ready (Demo)';
+
+  @override
+  String get imageSelectedLabel => 'Plant Photo Selected';
+
+  @override
+  String get uploadOrCapturePrompt => 'Upload or capture a clear photo';
+
+  @override
+  String get demoScanSubtitle =>
+      'Frontend Demo • Select or capture a leaf photo to preview';
+
+  @override
+  String get uploadAction => 'Upload';
+
+  @override
+  String get captureAction => 'Capture';
+
+  @override
+  String get retakeAction => 'Retake';
+
+  @override
+  String get chooseAnotherAction => 'Choose Another';
+
+  @override
+  String get analyzeLeafAction => 'Continue to Result';
+
+  @override
+  String get scanningTipsTitle => 'Scanning Tips';
+
+  @override
+  String get recommendedBadge => 'Recommended';
+
+  @override
+  String get tipCloseUp => 'Close-up';
+
+  @override
+  String get tipNoGlare => 'No Glare';
+
+  @override
+  String get tipSharp => 'Sharp';
+
+  @override
+  String get scanCancelledMessage => 'No photo was selected.';
+
+  @override
+  String get cameraUnavailableMessage =>
+      'Unable to open camera or gallery. Please try again.';
+
+  @override
+  String get plantScanInfoMessage =>
+      'Camera & gallery capture are real; disease analysis is a frontend demonstration.';
+
+  @override
+  String get diseaseResultTitle => 'Disease Result';
+
+  @override
+  String get scanDemoStatus => 'Scan #AG-8092 • Demo';
+
+  @override
+  String get demoResultBadge => 'DEMO RESULT';
+
+  @override
+  String get sampleDiseaseName => 'Early Blight';
+
+  @override
+  String get sampleDiseaseStage => 'Stage: Early Stage';
+
+  @override
+  String get demoConfidenceLabel => 'Demo Confidence: 92%';
+
+  @override
+  String get symptomsTitle => 'Symptoms';
+
+  @override
+  String get sampleDiseaseSymptoms =>
+      'Brown spots on leaves with concentric yellow rings.';
+
+  @override
+  String get treatmentTitle => 'Treatment';
+
+  @override
+  String get sampleDiseaseTreatment =>
+      'Use recommended copper fungicide and prune affected lower foliage.';
+
+  @override
+  String get shareReportAction => 'Share Report';
+
+  @override
+  String get shareReportDemoMessage =>
+      'Report sharing will be available in an upcoming release (demo mode).';
+
+  @override
+  String get medicalAgronomicNoteTitle => 'Medical & Agronomic Note';
+
+  @override
+  String get medicalAgronomicNoteBody =>
+      'Demo result only — not a real AI diagnosis. Consult local agricultural extension services.';
+
+  @override
+  String get backToHomeAction => 'Back to Home';
+
+  @override
+  String get agriAiAssistantHeader => 'AGRIAI ASSISTANT';
+
+  @override
+  String get agriAiDemoBadge => 'DEMO';
+
+  @override
+  String get agriAiWelcomeMessage =>
+      'Assalam-o-Alaikum! How can I help you today? (Frontend demo)';
+
+  @override
+  String get suggestedQuestionsTitle => 'Suggested Questions';
+
+  @override
+  String get suggestedQ1 => 'Best crops for my area?';
+
+  @override
+  String get suggestedQ2 => 'How to control leaf disease?';
+
+  @override
+  String get suggestedQ3 => 'Irrigation advice?';
+
+  @override
+  String get replyQ1 =>
+      'Demo advice: For Taxila/Punjab in Rabi season, wheat and chickpea perform well in loamy soil with balanced NPK.';
+
+  @override
+  String get replyQ2 =>
+      'Demo advice: Remove heavily spotted lower leaves, avoid overhead watering late in the day, and consult a local agronomist before spraying.';
+
+  @override
+  String get replyQ3 =>
+      'Demo advice: Irrigate early morning (around 06:00 AM) when evaporation is low, and keep soil moisture balanced.';
+
+  @override
+  String get replyDefault =>
+      'Demo response: Live AI answers will connect in a later phase. Try the suggested questions above for sample farming guidance.';
+
+  @override
+  String get contextWeatherChip => 'Taxila: 28°C Sunny';
+
+  @override
+  String get contextSeasonChip => 'Wheat Season Active';
+
+  @override
+  String get contextMoistureChip => 'Soil Moisture: 68%';
+
+  @override
+  String get typeQuestionHint => 'Type your question...';
+
+  @override
+  String get sendMessageTooltip => 'Send message';
+
+  @override
+  String get voiceInputTooltip => 'Voice input';
+
+  @override
+  String get cameraInputTooltip => 'Attach plant photo';
 }

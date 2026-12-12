@@ -480,4 +480,179 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get changeLanguageTitle => 'اپنی زبان تبدیل کریں';
+
+  @override
+  String get plantDiseaseScanTitle => 'پودے کی بیماری کی تشخیص';
+
+  @override
+  String get aiOpticalDiagnostic => 'بصری تشخیصی نظام (ڈیمو)';
+
+  @override
+  String get goodLightingRecommended =>
+      'بہترین تشخیص کے لیے پودے پر سیدھی روشنی ڈالیں';
+
+  @override
+  String get autoFocusingLabel => 'آٹو فوکسنگ';
+
+  @override
+  String get leafDetectedDemoLabel => 'پتّے کا پیش نظارہ تیار (ڈیمو)';
+
+  @override
+  String get imageSelectedLabel => 'پودے کی تصویر منتخب ہو گئی';
+
+  @override
+  String get uploadOrCapturePrompt => 'صاف تصویر اپ لوڈ کریں یا لیں';
+
+  @override
+  String get demoScanSubtitle =>
+      'فرنٹ اینڈ ڈیمو • پیش نظارہ کے لیے پودے کی تصویر منتخب کریں یا لیں';
+
+  @override
+  String get uploadAction => 'اپ لوڈ کریں';
+
+  @override
+  String get captureAction => 'تصویر لیں';
+
+  @override
+  String get retakeAction => 'دوبارہ لیں';
+
+  @override
+  String get chooseAnotherAction => 'دوسری تصویر چنیں';
+
+  @override
+  String get analyzeLeafAction => 'نتیجہ دیکھیں';
+
+  @override
+  String get scanningTipsTitle => 'مفید مشورے';
+
+  @override
+  String get recommendedBadge => 'تجویز کردہ';
+
+  @override
+  String get tipCloseUp => 'قریب سے';
+
+  @override
+  String get tipNoGlare => 'چمک نہ ہو';
+
+  @override
+  String get tipSharp => 'صاف فوکس';
+
+  @override
+  String get scanCancelledMessage => 'کوئی تصویر منتخب نہیں کی گئی۔';
+
+  @override
+  String get cameraUnavailableMessage =>
+      'کیمرہ یا گیلری کھولنے میں مسئلہ پیش آیا۔ براہ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get plantScanInfoMessage =>
+      'کیمرہ اور گیلری حقیقی ہیں؛ بیماری کی تشخیص فی الحال فرنٹ اینڈ ڈیمو ہے۔';
+
+  @override
+  String get diseaseResultTitle => 'بیماری کا نتیجہ';
+
+  @override
+  String get scanDemoStatus => 'اسکین #AG-8092 • ڈیمو';
+
+  @override
+  String get demoResultBadge => 'ڈیمو نتیجہ';
+
+  @override
+  String get sampleDiseaseName => 'ابتدائی جھلساؤ';
+
+  @override
+  String get sampleDiseaseStage => 'مرحلہ: ابتدائی';
+
+  @override
+  String get demoConfidenceLabel => 'ڈیمو تصدیق: 92%';
+
+  @override
+  String get symptomsTitle => 'علامات';
+
+  @override
+  String get sampleDiseaseSymptoms =>
+      'پتوں پر بھورے دھبے اور ارد گرد پیلے حلقے نمودار ہونا۔';
+
+  @override
+  String get treatmentTitle => 'علاج';
+
+  @override
+  String get sampleDiseaseTreatment =>
+      'مناسب پھپھوندی کش دوا استعمال کریں نیز متاثرہ نچلے پتوں کو تلف کریں۔';
+
+  @override
+  String get shareReportAction => 'رپورٹ شیئر کریں';
+
+  @override
+  String get shareReportDemoMessage =>
+      'رپورٹ شیئر کرنے کی سہولت آئندہ مرحلے میں دستیاب ہوگی (ڈیمو موڈ)۔';
+
+  @override
+  String get medicalAgronomicNoteTitle => 'طبی و زرعی نوٹ';
+
+  @override
+  String get medicalAgronomicNoteBody =>
+      'یہ صرف ایک ڈیمو نتیجہ ہے — حقیقی اے آئی تشخیص نہیں۔ مستند زرعی ماہر سے رجوع کریں۔';
+
+  @override
+  String get backToHomeAction => 'ہوم پر جائیں';
+
+  @override
+  String get agriAiAssistantHeader => 'ایگری اے آئی اسسٹنٹ';
+
+  @override
+  String get agriAiDemoBadge => 'ڈیمو';
+
+  @override
+  String get agriAiWelcomeMessage =>
+      'السلام علیکم! میں آپ کی کیسے مدد کر سکتا ہوں؟ (فرنٹ اینڈ ڈیمو)';
+
+  @override
+  String get suggestedQuestionsTitle => 'تجویز کردہ سوالات';
+
+  @override
+  String get suggestedQ1 => 'میرے علاقے کے لیے بہترین فصلیں؟';
+
+  @override
+  String get suggestedQ2 => 'پتوں کی بیماری کیسے روکیں؟';
+
+  @override
+  String get suggestedQ3 => 'آبپاشی کا مشورہ؟';
+
+  @override
+  String get replyQ1 =>
+      'ڈیمو مشورہ: ٹیکسلا اور پنجاب میں ربیع کے موسم میں گندم اور چنے کی کاشت متوازن کھاد کے ساتھ بہتر رہتی ہے۔';
+
+  @override
+  String get replyQ2 =>
+      'ڈیمو مشورہ: متاثرہ نچلے پتے ہٹا دیں، شام کے وقت اوپر سے پانی دینے سے گریز کریں اور اسپرے سے پہلے زرعی ماہر سے مشورہ کریں۔';
+
+  @override
+  String get replyQ3 =>
+      'ڈیمو مشورہ: صبح سویرے (تقریباً 6 بجے) آبپاشی کریں جب بخارات کم ہوں اور مٹی میں نمی متوازن رکھیں۔';
+
+  @override
+  String get replyDefault =>
+      'ڈیمو جواب: لائیو اے آئی جوابات آئندہ مرحلے میں شامل ہوں گے۔ نمونہ رہنمائی کے لیے اوپر دیے گئے تجویز کردہ سوالات آزمائیں۔';
+
+  @override
+  String get contextWeatherChip => 'ٹیکسلا: 28°C دھوپ';
+
+  @override
+  String get contextSeasonChip => 'گندم کا موسم';
+
+  @override
+  String get contextMoistureChip => 'مٹی کی نمی: 68%';
+
+  @override
+  String get typeQuestionHint => 'اپنا سوال لکھیں...';
+
+  @override
+  String get sendMessageTooltip => 'پیغام بھیجیں';
+
+  @override
+  String get voiceInputTooltip => 'آواز سے سوال';
+
+  @override
+  String get cameraInputTooltip => 'پودے کی تصویر';
 }

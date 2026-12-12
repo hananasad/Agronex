@@ -28,6 +28,8 @@ class HomeDashboardScreen extends StatelessWidget {
     this.onRetry,
     this.onOpenFarmSetup,
     this.onSoilTest,
+    this.onPlantScan,
+    this.onAskAi,
   });
 
   final DashboardViewState viewState;
@@ -36,6 +38,8 @@ class HomeDashboardScreen extends StatelessWidget {
   final VoidCallback? onRetry;
   final VoidCallback? onOpenFarmSetup;
   final VoidCallback? onSoilTest;
+  final VoidCallback? onPlantScan;
+  final VoidCallback? onAskAi;
 
   void _showComingSoon(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -125,8 +129,8 @@ class HomeDashboardScreen extends StatelessWidget {
               const SizedBox(height: AppSpacing.md),
               QuickActionsRow(
                 onSoilTest: onSoilTest ?? () => _showComingSoon(context),
-                onPlantScan: () => _showComingSoon(context),
-                onAskAi: () => _showComingSoon(context),
+                onPlantScan: onPlantScan ?? () => _showComingSoon(context),
+                onAskAi: onAskAi ?? () => _showComingSoon(context),
               ),
               const SizedBox(height: AppSpacing.md),
               SoilInfoCard(summary: summary),

@@ -48,7 +48,7 @@ void main() {
 
     await tester.tap(find.text('AI'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('upcoming phase'), findsOneWidget);
+    expect(find.text('AGRIAI ASSISTANT'), findsOneWidget);
 
     await tester.tap(find.text('Home'));
     await tester.pumpAndSettle();

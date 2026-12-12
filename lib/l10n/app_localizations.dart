@@ -997,6 +997,330 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change Your Language'**
   String get changeLanguageTitle;
+
+  /// No description provided for @plantDiseaseScanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plant Disease Scan'**
+  String get plantDiseaseScanTitle;
+
+  /// No description provided for @aiOpticalDiagnostic.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Optical Diagnostic'**
+  String get aiOpticalDiagnostic;
+
+  /// No description provided for @goodLightingRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Good Lighting Recommended'**
+  String get goodLightingRecommended;
+
+  /// No description provided for @autoFocusingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'AUTO-FOCUSING'**
+  String get autoFocusingLabel;
+
+  /// No description provided for @leafDetectedDemoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf Preview Ready (Demo)'**
+  String get leafDetectedDemoLabel;
+
+  /// No description provided for @imageSelectedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Plant Photo Selected'**
+  String get imageSelectedLabel;
+
+  /// No description provided for @uploadOrCapturePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload or capture a clear photo'**
+  String get uploadOrCapturePrompt;
+
+  /// No description provided for @demoScanSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Frontend Demo • Select or capture a leaf photo to preview'**
+  String get demoScanSubtitle;
+
+  /// No description provided for @uploadAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get uploadAction;
+
+  /// No description provided for @captureAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture'**
+  String get captureAction;
+
+  /// No description provided for @retakeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake'**
+  String get retakeAction;
+
+  /// No description provided for @chooseAnotherAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Another'**
+  String get chooseAnotherAction;
+
+  /// No description provided for @analyzeLeafAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to Result'**
+  String get analyzeLeafAction;
+
+  /// No description provided for @scanningTipsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning Tips'**
+  String get scanningTipsTitle;
+
+  /// No description provided for @recommendedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get recommendedBadge;
+
+  /// No description provided for @tipCloseUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Close-up'**
+  String get tipCloseUp;
+
+  /// No description provided for @tipNoGlare.
+  ///
+  /// In en, this message translates to:
+  /// **'No Glare'**
+  String get tipNoGlare;
+
+  /// No description provided for @tipSharp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharp'**
+  String get tipSharp;
+
+  /// No description provided for @scanCancelledMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No photo was selected.'**
+  String get scanCancelledMessage;
+
+  /// No description provided for @cameraUnavailableMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to open camera or gallery. Please try again.'**
+  String get cameraUnavailableMessage;
+
+  /// No description provided for @plantScanInfoMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera & gallery capture are real; disease analysis is a frontend demonstration.'**
+  String get plantScanInfoMessage;
+
+  /// No description provided for @diseaseResultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Disease Result'**
+  String get diseaseResultTitle;
+
+  /// No description provided for @scanDemoStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan #AG-8092 • Demo'**
+  String get scanDemoStatus;
+
+  /// No description provided for @demoResultBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'DEMO RESULT'**
+  String get demoResultBadge;
+
+  /// No description provided for @sampleDiseaseName.
+  ///
+  /// In en, this message translates to:
+  /// **'Early Blight'**
+  String get sampleDiseaseName;
+
+  /// No description provided for @sampleDiseaseStage.
+  ///
+  /// In en, this message translates to:
+  /// **'Stage: Early Stage'**
+  String get sampleDiseaseStage;
+
+  /// No description provided for @demoConfidenceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo Confidence: 92%'**
+  String get demoConfidenceLabel;
+
+  /// No description provided for @symptomsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms'**
+  String get symptomsTitle;
+
+  /// No description provided for @sampleDiseaseSymptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Brown spots on leaves with concentric yellow rings.'**
+  String get sampleDiseaseSymptoms;
+
+  /// No description provided for @treatmentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Treatment'**
+  String get treatmentTitle;
+
+  /// No description provided for @sampleDiseaseTreatment.
+  ///
+  /// In en, this message translates to:
+  /// **'Use recommended copper fungicide and prune affected lower foliage.'**
+  String get sampleDiseaseTreatment;
+
+  /// No description provided for @shareReportAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Report'**
+  String get shareReportAction;
+
+  /// No description provided for @shareReportDemoMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Report sharing will be available in an upcoming release (demo mode).'**
+  String get shareReportDemoMessage;
+
+  /// No description provided for @medicalAgronomicNoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical & Agronomic Note'**
+  String get medicalAgronomicNoteTitle;
+
+  /// No description provided for @medicalAgronomicNoteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo result only — not a real AI diagnosis. Consult local agricultural extension services.'**
+  String get medicalAgronomicNoteBody;
+
+  /// No description provided for @backToHomeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Home'**
+  String get backToHomeAction;
+
+  /// No description provided for @agriAiAssistantHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'AGRIAI ASSISTANT'**
+  String get agriAiAssistantHeader;
+
+  /// No description provided for @agriAiDemoBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'DEMO'**
+  String get agriAiDemoBadge;
+
+  /// No description provided for @agriAiWelcomeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Assalam-o-Alaikum! How can I help you today? (Frontend demo)'**
+  String get agriAiWelcomeMessage;
+
+  /// No description provided for @suggestedQuestionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested Questions'**
+  String get suggestedQuestionsTitle;
+
+  /// No description provided for @suggestedQ1.
+  ///
+  /// In en, this message translates to:
+  /// **'Best crops for my area?'**
+  String get suggestedQ1;
+
+  /// No description provided for @suggestedQ2.
+  ///
+  /// In en, this message translates to:
+  /// **'How to control leaf disease?'**
+  String get suggestedQ2;
+
+  /// No description provided for @suggestedQ3.
+  ///
+  /// In en, this message translates to:
+  /// **'Irrigation advice?'**
+  String get suggestedQ3;
+
+  /// No description provided for @replyQ1.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo advice: For Taxila/Punjab in Rabi season, wheat and chickpea perform well in loamy soil with balanced NPK.'**
+  String get replyQ1;
+
+  /// No description provided for @replyQ2.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo advice: Remove heavily spotted lower leaves, avoid overhead watering late in the day, and consult a local agronomist before spraying.'**
+  String get replyQ2;
+
+  /// No description provided for @replyQ3.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo advice: Irrigate early morning (around 06:00 AM) when evaporation is low, and keep soil moisture balanced.'**
+  String get replyQ3;
+
+  /// No description provided for @replyDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo response: Live AI answers will connect in a later phase. Try the suggested questions above for sample farming guidance.'**
+  String get replyDefault;
+
+  /// No description provided for @contextWeatherChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Taxila: 28°C Sunny'**
+  String get contextWeatherChip;
+
+  /// No description provided for @contextSeasonChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat Season Active'**
+  String get contextSeasonChip;
+
+  /// No description provided for @contextMoistureChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil Moisture: 68%'**
+  String get contextMoistureChip;
+
+  /// No description provided for @typeQuestionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your question...'**
+  String get typeQuestionHint;
+
+  /// No description provided for @sendMessageTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Send message'**
+  String get sendMessageTooltip;
+
+  /// No description provided for @voiceInputTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input'**
+  String get voiceInputTooltip;
+
+  /// No description provided for @cameraInputTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach plant photo'**
+  String get cameraInputTooltip;
 }
 
 class _AppLocalizationsDelegate

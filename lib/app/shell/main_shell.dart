@@ -4,6 +4,7 @@ import '../../core/constants/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_dimens.dart';
 import '../../core/theme/app_typography.dart';
+import '../../features/ai_assistant/presentation/screens/ask_agriai_screen.dart';
 import '../../features/dashboard/presentation/screens/home_dashboard_screen.dart';
 import '../../features/farm/presentation/screens/farm_setup_screen.dart';
 import '../../features/history/presentation/screens/history_screen.dart';
@@ -167,6 +168,10 @@ class _MainShellState extends State<MainShell> {
                     await Navigator.of(context).pushNamed(AppRoutes.soilTest);
                     if (mounted) setState(() {});
                   },
+                  onPlantScan: () =>
+                      Navigator.of(context)
+                          .pushNamed(AppRoutes.plantDiseaseScan),
+                  onAskAi: () => setState(() => _index = 3),
                 ),
                 1 => const FarmSetupScreen(embeddedInShell: true),
                 2 => HistoryScreen(
@@ -175,11 +180,7 @@ class _MainShellState extends State<MainShell> {
                     if (mounted) setState(() {});
                   },
                 ),
-                _ => _TabPlaceholder(
-                  icon: Icons.psychology_outlined,
-                  title: l10n.askAgriAiTitle,
-                  message: l10n.featureComingSoon,
-                ),
+                _ => const AskAgriAiScreen(embeddedInShell: true),
               },
             ),
           ],
@@ -269,62 +270,6 @@ class _NavTab extends StatelessWidget {
                 weight: selected ? FontWeight.w700 : FontWeight.w500,
                 color: color,
                 height: 1.4,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _TabPlaceholder extends StatelessWidget {
-  const _TabPlaceholder({
-    required this.icon,
-    required this.title,
-    required this.message,
-  });
-
-  final IconData icon;
-  final String title;
-  final String message;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.xl),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 64,
-              height: 64,
-              decoration: const BoxDecoration(
-                color: AppColors.softGreen,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(icon, size: 32, color: AppColors.primaryDark),
-            ),
-            const SizedBox(height: AppSpacing.md),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: AppTypography.localized(
-                context,
-                size: 18,
-                weight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              message,
-              textAlign: TextAlign.center,
-              style: AppTypography.localized(
-                context,
-                size: 13.5,
-                weight: FontWeight.w500,
-                color: AppColors.textSecondary,
               ),
             ),
           ],

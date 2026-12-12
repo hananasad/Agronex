@@ -3,9 +3,13 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 
 import '../core/constants/app_routes.dart';
 import '../core/theme/app_theme.dart';
+import '../features/ai_assistant/presentation/screens/ask_agriai_screen.dart';
 import '../features/auth/presentation/screens/login_screen.dart';
 import '../features/dashboard/presentation/screens/contact_us_screen.dart';
 import '../features/dashboard/presentation/screens/customer_feedback_screen.dart';
+import '../features/disease_scan/data/models/disease_scan_result.dart';
+import '../features/disease_scan/presentation/screens/disease_result_screen.dart';
+import '../features/disease_scan/presentation/screens/plant_disease_scan_screen.dart';
 import '../features/farm/presentation/screens/farm_setup_screen.dart';
 import '../features/onboarding/presentation/screens/language_selection_screen.dart';
 import '../features/onboarding/presentation/screens/onboarding_screen.dart';
@@ -109,6 +113,22 @@ class _AgronexAppState extends State<AgronexApp> {
                         ? settings.arguments! as SoilTestRecord
                         : null,
                   ),
+                ),
+                AppRoutes.plantDiseaseScan => MaterialPageRoute<void>(
+                  settings: settings,
+                  builder: (_) => const PlantDiseaseScanScreen(),
+                ),
+                AppRoutes.diseaseResult => MaterialPageRoute<void>(
+                  settings: settings,
+                  builder: (_) => DiseaseResultScreen(
+                    result: settings.arguments is DiseaseScanResult
+                        ? settings.arguments! as DiseaseScanResult
+                        : null,
+                  ),
+                ),
+                AppRoutes.askAgriAi => MaterialPageRoute<void>(
+                  settings: settings,
+                  builder: (_) => const AskAgriAiScreen(),
                 ),
                 AppRoutes.feedback => MaterialPageRoute<void>(
                   settings: settings,
