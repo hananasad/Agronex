@@ -34,7 +34,10 @@ class ScanViewfinderCard extends StatelessWidget {
             if (hasImage)
               Image.memory(imageBytes!, fit: BoxFit.cover)
             else ...[
-              Image.asset('assets/images/farm_banner.jpg', fit: BoxFit.cover),
+              Image.asset(
+                'assets/images/diseased_leaf_sample.jpg',
+                fit: BoxFit.cover,
+              ),
               Container(color: const Color(0x44122616)),
             ],
             // Viewfinder corner brackets
@@ -78,7 +81,6 @@ class ScanViewfinderCard extends StatelessWidget {
                         size: 11,
                         weight: FontWeight.w700,
                         color: Colors.white,
-                        height: 1.3,
                       ),
                     ),
                   ],
@@ -138,7 +140,6 @@ class ScanViewfinderCard extends StatelessWidget {
                             size: 12,
                             weight: FontWeight.w600,
                             color: Colors.white,
-                            height: 1.3,
                           ),
                         ),
                       ),

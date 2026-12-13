@@ -153,7 +153,6 @@ class _PlantDiseaseScanScreenState extends State<PlantDiseaseScanScreen> {
                               size: 13.5,
                               weight: FontWeight.w700,
                               color: AppColors.primaryDark,
-                              height: 1.4,
                             ),
                           ),
                         ),
@@ -198,7 +197,6 @@ class _PlantDiseaseScanScreenState extends State<PlantDiseaseScanScreen> {
                                 size: 12.5,
                                 weight: FontWeight.w600,
                                 color: AppColors.textPrimary,
-                                height: 1.4,
                               ),
                             ),
                           ),
@@ -218,7 +216,10 @@ class _PlantDiseaseScanScreenState extends State<PlantDiseaseScanScreen> {
                         context,
                         size: 17,
                         weight: FontWeight.w800,
-                        height: 1.4,
+                        height:
+                            Localizations.localeOf(context).languageCode == 'ur'
+                            ? 1.85
+                            : 1.4,
                       ),
                     ),
                     const SizedBox(height: AppSpacing.xs),
@@ -240,7 +241,12 @@ class _PlantDiseaseScanScreenState extends State<PlantDiseaseScanScreen> {
                               size: 12,
                               weight: FontWeight.w600,
                               color: AppColors.textSecondary,
-                              height: 1.4,
+                              height:
+                                  Localizations.localeOf(context)
+                                          .languageCode ==
+                                      'ur'
+                                  ? 1.85
+                                  : 1.4,
                             ),
                           ),
                         ),
@@ -347,7 +353,6 @@ class _ScanTopBar extends StatelessWidget {
                 context,
                 size: 16,
                 weight: FontWeight.w800,
-                height: 1.4,
               ),
             ),
           ),
@@ -421,7 +426,6 @@ class _UploadButton extends StatelessWidget {
                     size: 14,
                     weight: FontWeight.w700,
                     color: AppColors.primaryDark,
-                    height: 1.4,
                   ),
                 ),
               ),
@@ -480,7 +484,6 @@ class _CaptureButton extends StatelessWidget {
                     size: 14,
                     weight: FontWeight.w700,
                     color: Colors.white,
-                    height: 1.4,
                   ),
                 ),
               ),
@@ -536,7 +539,6 @@ class _SecondaryActionTile extends StatelessWidget {
                     size: 13,
                     weight: FontWeight.w700,
                     color: AppColors.primaryDark,
-                    height: 1.4,
                   ),
                 ),
               ),

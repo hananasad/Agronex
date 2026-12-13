@@ -57,10 +57,13 @@ class AuthHero extends StatelessWidget {
                       size: 24,
                       weight: FontWeight.w800,
                       color: Colors.white,
-                      height: 1.4,
+                      height:
+                          Localizations.localeOf(context).languageCode == 'ur'
+                          ? 1.85
+                          : 1.4,
                     ).copyWith(shadows: const [shadow]),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 6),
                   Text(
                     subtitle,
                     style: AppTypography.localized(
@@ -68,7 +71,10 @@ class AuthHero extends StatelessWidget {
                       size: 15,
                       weight: FontWeight.w600,
                       color: AppColors.onHeroAccent,
-                      height: 1.4,
+                      height:
+                          Localizations.localeOf(context).languageCode == 'ur'
+                          ? 1.85
+                          : 1.4,
                     ).copyWith(shadows: const [shadow]),
                   ),
                 ],

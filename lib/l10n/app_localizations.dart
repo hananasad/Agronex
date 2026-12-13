@@ -197,7 +197,7 @@ abstract class AppLocalizations {
   /// No description provided for @trustedBy.
   ///
   /// In en, this message translates to:
-  /// **'Trusted by 10,000+ Pakistani Farmers'**
+  /// **'Trusted by Farmers'**
   String get trustedBy;
 
   /// No description provided for @languageEnglish.
@@ -707,13 +707,13 @@ abstract class AppLocalizations {
   /// No description provided for @pendingAiPhase7.
   ///
   /// In en, this message translates to:
-  /// **'Pending AI (Phase 7)'**
+  /// **'AI Model Coming Soon'**
   String get pendingAiPhase7;
 
   /// No description provided for @cropSuitabilityPendingNote.
   ///
   /// In en, this message translates to:
-  /// **'Crop suitability scores require the trained AI model in Phase 7.'**
+  /// **'AI model coming soon for crop suitability scores.'**
   String get cropSuitabilityPendingNote;
 
   /// No description provided for @recommendationsTitle.

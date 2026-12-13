@@ -58,7 +58,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get haveAccount => 'Already have an account?';
 
   @override
-  String get trustedBy => 'Trusted by 10,000+ Pakistani Farmers';
+  String get trustedBy => 'Trusted by Farmers';
 
   @override
   String get languageEnglish => 'English';
@@ -322,11 +322,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cropSuitabilityTitle => 'Crop Suitability';
 
   @override
-  String get pendingAiPhase7 => 'Pending AI (Phase 7)';
+  String get pendingAiPhase7 => 'AI Model Coming Soon';
 
   @override
   String get cropSuitabilityPendingNote =>
-      'Crop suitability scores require the trained AI model in Phase 7.';
+      'AI model coming soon for crop suitability scores.';
 
   @override
   String get recommendationsTitle => 'Recommendations';

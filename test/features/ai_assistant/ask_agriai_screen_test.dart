@@ -84,7 +84,7 @@ void main() {
   testWidgets('Ask AgriAI supports Urdu RTL', (tester) async {
     await _pumpAskAgriAi(tester, locale: const Locale('ur'));
 
-    expect(find.text('ایگری اے آئی اسسٹنٹ'), findsOneWidget);
+    expect(find.text('ایگرونیکس اے آئی اسسٹنٹ'), findsOneWidget);
     expect(find.text('تجویز کردہ سوالات'), findsOneWidget);
     final dir = Directionality.of(tester.element(find.byType(AskAgriAiScreen)));
     expect(dir, TextDirection.rtl);

@@ -44,7 +44,7 @@ class DiseaseSummaryCard extends StatelessWidget {
                   child: imageBytes != null
                       ? Image.memory(imageBytes!, fit: BoxFit.cover)
                       : Image.asset(
-                          'assets/images/farm_banner.jpg',
+                          'assets/images/diseased_leaf_sample.jpg',
                           fit: BoxFit.cover,
                         ),
                 ),
@@ -60,7 +60,6 @@ class DiseaseSummaryCard extends StatelessWidget {
                         context,
                         size: 19,
                         weight: FontWeight.w800,
-                        height: 1.35,
                       ),
                     ),
                     const SizedBox(height: AppSpacing.xs + 2),

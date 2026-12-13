@@ -51,6 +51,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('pH 6.8'), findsOneWidget);
       expect(find.text('pH 7.1'), findsNothing);
+
+      final dateFinder = find.textContaining('2026');
+      expect(dateFinder, findsWidgets);
+      final dateTextWidget = tester.widget<Text>(dateFinder.first);
+      expect(dateTextWidget.textDirection, TextDirection.ltr);
     },
   );
 }

@@ -32,7 +32,7 @@ void main() {
     expect(find.text('Password'), findsOneWidget);
     expect(find.text('Login'), findsOneWidget);
     expect(find.text("Don't have an account?"), findsOneWidget);
-    expect(find.text('Trusted by 10,000+ Pakistani Farmers'), findsOneWidget);
+    expect(find.text('Trusted by Farmers'), findsOneWidget);
   });
 
   testWidgets('Empty form shows English errors', (tester) async {
@@ -72,6 +72,10 @@ void main() {
     expect(direction, TextDirection.rtl);
     expect(find.text('Phone Number'), findsNothing);
     expect(find.text('موبائل نمبر'), findsOneWidget);
+    final phoneFieldDir = Directionality.of(
+      tester.element(find.byType(TextFormField).first),
+    );
+    expect(phoneFieldDir, TextDirection.ltr);
 
     await tester.tap(find.text('لاگ ان'));
     await tester.pumpAndSettle();

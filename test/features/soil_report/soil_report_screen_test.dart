@@ -34,7 +34,7 @@ void main() {
       expect(find.text('PREVIEW ONLY'), findsOneWidget);
       expect(find.text('HEALTHY'), findsNothing);
       expect(find.text('95%'), findsNothing);
-      expect(find.text('Pending AI (Phase 7)'), findsOneWidget);
+      expect(find.text('AI Model Coming Soon'), findsOneWidget);
       expect(find.text('Measured Parameters'), findsOneWidget);
       expect(find.text('Not measured'), findsNWidgets(3));
       expect(find.text('Save Report'), findsOneWidget);

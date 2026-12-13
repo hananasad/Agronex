@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' as intl;
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimens.dart';
@@ -21,7 +21,8 @@ class HistoryRecordCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final dateText = DateFormat('d MMM yyyy • h:mm a').format(record.createdAt);
+    final dateText = intl.DateFormat('d MMM yyyy • h:mm a')
+        .format(record.createdAt);
     final sourceLabel = record.source == SoilDataSource.manualLab
         ? l10n.manualLabSource
         : l10n.smartAnalyzerSource;
@@ -77,6 +78,7 @@ class HistoryRecordCard extends StatelessWidget {
                         ),
                         Text(
                           dateText,
+                          textDirection: TextDirection.ltr,
                           style: AppTypography.latin(
                             size: 11.5,
                             weight: FontWeight.w500,

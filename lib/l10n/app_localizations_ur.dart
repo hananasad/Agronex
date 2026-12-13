@@ -58,7 +58,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get haveAccount => 'پہلے سے اکاؤنٹ ہے؟';
 
   @override
-  String get trustedBy => '10,000+ پاکستانی کسانوں کا اعتماد';
+  String get trustedBy => 'کسانوں کا اعتماد';
 
   @override
   String get languageEnglish => 'English';
@@ -322,11 +322,11 @@ class AppLocalizationsUr extends AppLocalizations {
   String get cropSuitabilityTitle => 'موزوں فصلیں';
 
   @override
-  String get pendingAiPhase7 => 'فیز 7 (AI ماڈل)';
+  String get pendingAiPhase7 => 'AI ماڈل جلد آ رہا ہے';
 
   @override
   String get cropSuitabilityPendingNote =>
-      'فصلوں کی موزوں ترین سفارشات فیز 7 میں AI ماڈل کے بعد دستیاب ہوں گی۔';
+      'فصلوں کی موزوں ترین سفارشات کے لیے AI ماڈل جلد آ رہا ہے۔';
 
   @override
   String get recommendationsTitle => 'تجاویز';
@@ -598,7 +598,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get backToHomeAction => 'ہوم پر جائیں';
 
   @override
-  String get agriAiAssistantHeader => 'ایگری اے آئی اسسٹنٹ';
+  String get agriAiAssistantHeader => 'ایگرونیکس اے آئی اسسٹنٹ';
 
   @override
   String get agriAiDemoBadge => 'ڈیمو';

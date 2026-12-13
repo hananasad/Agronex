@@ -55,6 +55,9 @@ class AuthLayout extends StatelessWidget {
                     weight: FontWeight.w700,
                     color: AppColors.primary,
                     letterSpacing: 0.6,
+                    height: Localizations.localeOf(context).languageCode == 'ur'
+                        ? 1.9
+                        : null,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.lg),
@@ -96,6 +99,11 @@ class AuthLayout extends StatelessWidget {
                           size: 13,
                           weight: FontWeight.w600,
                           color: AppColors.trusted,
+                          height:
+                              Localizations.localeOf(context).languageCode ==
+                                  'ur'
+                              ? 1.9
+                              : null,
                         ),
                       ),
                     ),
